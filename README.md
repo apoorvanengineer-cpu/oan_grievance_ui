@@ -1,5 +1,20 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Configuration
+
+Auth (`/login`, `/register`) is backed by `oan_auth_service` — see its
+[Postman collection](https://github.com/Centre-for-Open-Societal-Systems/oan_auth_service/blob/develop/postman/oan_auth_collection.json)
+for the full API. The browser never talks to it directly: `/api/auth/*` and
+`/api/proxy/*` Next.js routes hold the actual host server-side and manage the
+session as an httpOnly cookie. Point those routes at a running instance by
+setting, in `.env.local`:
+
+```
+AUTH_API_BASE_URL=https://your-auth-service-host
+```
+
+Without it, the auth routes return a clear 500 instead of a bare fetch failure.
+
 ## Getting Started
 
 First, run the development server:

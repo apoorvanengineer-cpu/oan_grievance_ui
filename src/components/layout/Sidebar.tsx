@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "All Grievances", href: "/all-grievances", icon: FileText },
   { name: "Submit Grievance", href: "/submit-grievance", icon: PlusCircle },
   { name: "Analytics & Reporting", href: "/analytics-reporting", icon: BarChart3 },
