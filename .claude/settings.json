@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(npx eslint *)",
+      "Bash(powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess\")",
+      "Bash(curl -s -D - -o /dev/null -H 'Origin: http://localhost:3000' --cookie auth_token=eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwicm9sZXMiOlsidXNlciJdLCJleHAiOjE3ODkzNzgyNTJ9.sig http://localhost:3000/api/proxy/foo)",
+      "Bash(curl -s -D - -o /dev/null -H 'Origin: http://localhost:3000' --cookie 'auth_token=eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwicm9sZXMiOlsidXNlciJdLCJleHAiOjE3ODkzNzgyNTJ9.sig; last_activity=1' http://localhost:3000/api/proxy/foo)",
+      "Bash(curl -s -o - -w '\\\\nSTATUS:%{http_code}\\\\n' --cookie auth_token=eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwicm9sZXMiOlsidXNlciJdLCJleHAiOjE3ODkzNzgyNTJ9.sig http://localhost:3000/api/auth/me)",
+      "Bash(curl -s -o - -w \"\\\\nSTATUS:%{http_code}\\\\n\" -X POST -H \"Origin: http://localhost:3000\" --cookie \"refresh_token=some-refresh-token-value\" http://localhost:3000/api/auth/refresh)",
+      "Bash(npx --yes pnpm@11.17.0 build)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(npx vitest *)",
+      "Bash(npx next *)"
+    ]
+  }
+}
