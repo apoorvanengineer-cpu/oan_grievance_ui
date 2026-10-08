@@ -1,27 +1,32 @@
 "use client";
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Zap, Bell, BellOff, Edit2, Save, ChevronDown } from 'lucide-react';
 import { SlaCategory } from './types';
+import { CategoryManagementPanel, type CategoryManagementPanelProps } from './CategoryManagementPanel';
+import type { GrievanceTypeRecord } from './taxonomyTypes';
 
 interface SlaCategoryCardProps {
     categoryData: SlaCategory;
     isLast?: boolean;
+    /** The live service category behind this card, with the handlers that manage it. */
+    taxonomy?: Omit<CategoryManagementPanelProps, 'onTypesLoaded'>;
 }
 
-const GRIEVANCE_TYPES = [
-    "Market access denied",
-    "Market price manipulation",
-    "Cooperative buyer default",
-    "Weighing / measurement dispute",
-    "Market infrastructure failure",
-    "Export permit / certification delay"
-];
-
-export function SlaCategoryCard({ categoryData, isLast = false }: SlaCategoryCardProps) {
+export function SlaCategoryCard({ categoryData, isLast = false, taxonomy }: SlaCategoryCardProps) {
+    const t = useTranslations('admin.taxonomy');
     const [isExpanded, setIsExpanded] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    const [selectedGrievanceType, setSelectedGrievanceType] = useState(GRIEVANCE_TYPES[0]);
+    // The category's active grievance types, as loaded by the management panel below.
+    const [grievanceTypes, setGrievanceTypes] = useState<string[]>([]);
+    const [pickedGrievanceType, setPickedGrievanceType] = useState('');
+    const selectedGrievanceType = grievanceTypes.includes(pickedGrievanceType) ? pickedGrievanceType : (grievanceTypes[0] ?? '');
+    const setSelectedGrievanceType = setPickedGrievanceType;
+    const handleTypesLoaded = useCallback(
+        (types: GrievanceTypeRecord[]) => setGrievanceTypes(types.filter((t) => t.is_active).map((t) => t.type_name)),
+        []
+    );
     const [autoEscalate, setAutoEscalate] = useState(categoryData.autoEscalate);
     const [notifyOnEscalation, setNotifyOnEscalation] = useState(categoryData.notifyOnEscalation);
     const [slaDays, setSlaDays] = useState(categoryData.slaDays);
@@ -46,6 +51,19 @@ export function SlaCategoryCard({ categoryData, isLast = false }: SlaCategoryCar
                             <span className="text-sm font-medium text-gray-900 truncate">
                                 {categoryData.department}
                             </span>
+                            {taxonomy && (
+                                <span className="flex items-center gap-2 shrink-0 text-[11px] font-semibold">
+                                    {taxonomy.category.renaming_to && (
+                                        <span className="text-amber-700">{t('renamingTo', { name: taxonomy.category.renaming_to })}</span>
+                                    )}
+                                    {taxonomy.category.is_default && (
+                                        <span className="px-2 py-0.5 rounded-full border bg-[#E1F9E8] text-[#1A9F53] border-[#B7ECC9]">{t('defaultBadge')}</span>
+                                    )}
+                                    {!taxonomy.category.is_active && (
+                                        <span className="px-2 py-0.5 rounded-full border bg-gray-100 text-gray-600 border-gray-300">{t('inactive')}</span>
+                                    )}
+                                </span>
+                            )}
                         </div>
 
                         <div className="flex items-center gap-3">
@@ -118,7 +136,7 @@ export function SlaCategoryCard({ categoryData, isLast = false }: SlaCategoryCar
                                             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                             className="w-full bg-white border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#16A34A] focus:border-transparent flex items-center justify-between transition-colors"
                                         >
-                                            <span className="truncate">{selectedGrievanceType}</span>
+                                            <span className="truncate">{selectedGrievanceType || '—'}</span>
                                             <ChevronDown className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                                         </button>
 
@@ -127,7 +145,7 @@ export function SlaCategoryCard({ categoryData, isLast = false }: SlaCategoryCar
                                                 isDropdownOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
                                             }`}
                                         >
-                                            {GRIEVANCE_TYPES.map((option, idx) => (
+                                            {grievanceTypes.map((option, idx) => (
                                                 <button
                                                     key={idx}
                                                     type="button"
@@ -314,6 +332,8 @@ export function SlaCategoryCard({ categoryData, isLast = false }: SlaCategoryCar
                                 Save SLA
                             </button>
                         </div>
+
+                        {taxonomy && <CategoryManagementPanel {...taxonomy} onTypesLoaded={handleTypesLoaded} />}
                     </div>
                 </div>
             )}
