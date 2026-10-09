@@ -86,9 +86,14 @@ describe('SubmitGrievancePage URL step filter', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
-      expect(replaceMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
     });
     expect(screen.queryByText('Review & Submit', { selector: 'h3' })).not.toBeInTheDocument();
+    // A separate effect from the one that renders Step 2 is what calls replace() — waiting
+    // for it independently (rather than assuming it already happened by the time the DOM
+    // waitFor above resolved) is what makes this deterministic instead of a timing race.
+    await waitFor(() => {
+      expect(replaceMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
+    });
   });
 
   it('pushes the new step to the URL when Next is clicked', async () => {
