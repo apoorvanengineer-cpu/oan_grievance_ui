@@ -86,9 +86,9 @@ describe('SubmitGrievancePage URL step filter', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
+      expect(replaceMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
     });
     expect(screen.queryByText('Review & Submit', { selector: 'h3' })).not.toBeInTheDocument();
-    expect(replaceMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
   });
 
   it('pushes the new step to the URL when Next is clicked', async () => {
