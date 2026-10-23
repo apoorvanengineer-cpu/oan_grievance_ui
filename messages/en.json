@@ -516,7 +516,7 @@
     "requestedChange": "Requested Change",
     "currentDeadline": "Current Deadline",
     "requestedExtension": "Requested Extension",
-    "department": "Department",
+    "category": "Category",
     "officer": "Officer",
     "unassigned": "Unassigned",
     "requestedBy": "Requested By",
@@ -586,10 +586,23 @@
     }
   },
   "login": {
+    "backToRoles": "Choose a different role",
+    "welcomeTitle": "Welcome to the Portal",
+    "welcomeSubtitle": "Select your role to access the grievance management portal.",
+    "nextStep": "Next Step",
+    "roleFarmerTitle": "Farmer Applicant",
+    "roleFarmerDesc": "Submit and track your agricultural grievances",
+    "roleOrgTitle": "Organisation Login",
+    "roleOrgDesc": "Submit and track grievances for NGOs, cooperatives, and FPOs",
+    "roleAgentTitle": "Development Agent",
+    "roleAgentDesc": "Assist farmers and submit grievances from the field",
+    "roleStaffTitle": "Staff Login",
+    "roleStaffDesc": "Triage, investigate, and resolve grievance cases",
     "switchAccount": "Sign out and use a different account",
     "switchingAccount": "Signing out…",
     "switchAccountHint": "You are signed in with a staff account that has no access here. Signing out also signs you out of the registry and other OpenG2P apps.",
-    "switchAccountFailed": "Could not sign you out of the staff account. Sign out from the registry, then try again."
+    "switchAccountFailed": "Could not sign you out of the staff account. Sign out from the registry, then try again.",
+    "noSignInMethod": "No sign-in method is configured. Contact an administrator."
   },
   "attachmentViewer": {
     "loadingPreview": "Loading preview",
