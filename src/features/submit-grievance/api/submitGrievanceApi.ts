@@ -1,4 +1,5 @@
 import { fetchApi } from '@/lib/api/fetchApi';
+import { toMultipartBody, UPLOAD_TIMEOUT_MS } from '@/lib/attachments';
 import { ApiErrorCode, classifyError } from '@/lib/api/apiErrors';
 import { buildSubmitFields, type BuildSubmitFieldsInput, type SubmitFields } from '../submitPayload';
 
@@ -49,12 +50,25 @@ export function buildSubmitGrievancePayload(input: BuildSubmitFieldsInput): Subm
   };
 }
 
-/** POST /api/v1/grievances — files the case and returns its ticket number. Authenticated submitters only. */
-export async function submitGrievance(payload: SubmitGrievancePayload): Promise<SubmitGrievanceResult> {
-  return fetchApi<SubmitGrievanceResult>('/api/v1/grievances', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+/**
+ * POST /api/v1/grievances — files the case and returns its ticket number. Authenticated submitters only.
+ * Staged files travel in the same multipart request, so the case never exists without them.
+ */
+export async function submitGrievance(
+  payload: SubmitGrievancePayload,
+  files: File[] = []
+): Promise<SubmitGrievanceResult> {
+  if (files.length === 0) {
+    return fetchApi<SubmitGrievanceResult>('/api/v1/grievances', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+  return fetchApi<SubmitGrievanceResult>(
+    '/api/v1/grievances',
+    { method: 'POST', body: toMultipartBody({ ...payload }, files) },
+    UPLOAD_TIMEOUT_MS
+  );
 }
 
 /**

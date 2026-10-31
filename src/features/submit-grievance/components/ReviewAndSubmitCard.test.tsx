@@ -117,15 +117,12 @@ describe('Review step → POST /api/v1/grievances', () => {
     expect(body).toMatchObject({ is_anonymous: 1 });
   });
 
-  it('uploads the staged files to the new ticket once the case is filed', async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({ data: { ticket_number: 'B00100013', status: 'Submitted' }, status: 'success' }),
-      })
-      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ data: [], status: 'success' }) });
+  it('sends staged files together with the grievance in a multipart request', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { ticket_number: 'B00100013', status: 'Submitted' }, status: 'success' }),
+    });
     global.fetch = fetchMock as unknown as typeof fetch;
     const file = new File(['x'], 'receipt.png', { type: 'image/png' });
     const { onSubmitted } = renderCard({ attachments: [{ key: 'k1', file, fileName: 'receipt.png' }] });
@@ -133,29 +130,30 @@ describe('Review step → POST /api/v1/grievances', () => {
     consentAndSubmit();
 
     await waitFor(() => expect(onSubmitted).toHaveBeenCalledTimes(1));
-    expect(String(fetchMock.mock.calls[1]![0])).toContain('/api/v1/grievances/B00100013/attachments');
-    expect(onSubmitted).toHaveBeenCalledWith(expect.not.objectContaining({ attachment_upload_failed: true }));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]![0])).toContain('/api/v1/grievances');
+    const body = fetchMock.mock.calls[0]![1]?.body;
+    expect(body).toBeInstanceOf(FormData);
+    expect(body.get('files')).toBeTruthy();
+    expect(onSubmitted).toHaveBeenCalledWith(
+      expect.objectContaining({ ticket_number: 'B00100013', status: 'Submitted' })
+    );
   });
 
-  it('still hands back the ticket, flagged, when the attachment upload fails', async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({ data: { ticket_number: 'B00100014', status: 'Submitted' }, status: 'success' }),
-      })
-      .mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({ message: 'boom' }) });
+  it('displays error when grievance submission fails', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      json: async () => ({ message: 'Submission failed on server' }),
+    });
     global.fetch = fetchMock as unknown as typeof fetch;
     const file = new File(['x'], 'receipt.png', { type: 'image/png' });
     const { onSubmitted } = renderCard({ attachments: [{ key: 'k1', file, fileName: 'receipt.png' }] });
 
     consentAndSubmit();
 
-    await waitFor(() => expect(onSubmitted).toHaveBeenCalledTimes(1));
-    expect(onSubmitted).toHaveBeenCalledWith(
-      expect.objectContaining({ ticket_number: 'B00100014', attachment_upload_failed: true })
-    );
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(onSubmitted).not.toHaveBeenCalled();
   });
 
   it('files against the woreda when no kebele was chosen', async () => {

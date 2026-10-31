@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { FileText, ArrowRight, ArrowLeft, User, Check, Eye, EyeOff, Loader2 } from "lucide-react";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { ID_FIELD_KEYS, SI_FIELDS_BY_TYPE } from "@/components/submitter-identity/fields";
-import { uploadAttachments, type WizardAttachment } from "@/lib/attachments";
+import { type WizardAttachment } from "@/lib/attachments";
 import { logger } from "@/lib/logger";
 import { PHONE_NUMBER_E164_REGEX } from "@/lib/validation/phone";
 import { useAppSelector } from "@/store/hooks";
@@ -130,25 +130,16 @@ export function ReviewAndSubmitCard({
     setIsSubmitting(true);
     setSubmitError(null);
     try {
-      const result = await submitGrievance({
-        ...submitFields,
-        consent_given: 1,
-        ...(canRequestMoreInfo ? {} : { can_request_more_info: 0 }),
-        ...(isAnonymous ? { is_anonymous: 1 } : {}),
-      });
-      // The case exists now, so the staged files can attach to its ticket.
-      // A failed upload doesn't undo the filing — the submitter is told on
-      // the confirmation screen and can add the files from the case instead.
-      let attachmentUploadFailed = false;
-      if (attachments.length > 0) {
-        try {
-          await uploadAttachments({ files: attachments.map((a) => a.file), grievance: result.ticket_number });
-        } catch (uploadError) {
-          logger.error("Failed to upload attachments after submit:", uploadError);
-          attachmentUploadFailed = true;
-        }
-      }
-      onSubmitted(attachmentUploadFailed ? { ...result, attachment_upload_failed: true } : result);
+      const result = await submitGrievance(
+        {
+          ...submitFields,
+          consent_given: 1,
+          ...(canRequestMoreInfo ? {} : { can_request_more_info: 0 }),
+          ...(isAnonymous ? { is_anonymous: 1 } : {}),
+        },
+        attachments.map((a) => a.file)
+      );
+      onSubmitted(result);
     } catch (error) {
       logger.error("Failed to submit grievance:", error);
       setSubmitError(submitErrorMessage(error));
