@@ -1,0 +1,2054 @@
+diff --git a/messages/am.json b/messages/am.json
+index a103af1..9f7532e 100644
+--- a/messages/am.json
++++ b/messages/am.json
+@@ -10,11 +10,11 @@
+       "subtitle": "አንድ ተጨማሪ ነገር — ቅሬታዎችን እንዴት እንደሚያቀርቡ ይንገሩን፣ ስለዚህ በኋላ እንደገና አንጠይቅም።",
+       "submitterTypeLabel": "የአቅራቢ ዓይነት",
+       "submitterTypePlaceholder": "የአቅራቢ ዓይነት ይምረጡ",
+-      "skipForNow": "ለአሁን ዝለል",
+       "continue": "ቀጥል",
+-      "consentNotice": "ከላይ ያለው የፋይዳ መታወቂያ ቅሬታው ሲገመገም ማንነትዎን ያረጋግጣል። በነባሪነት በስክሪኑ ላይ የተደበቀ ሲሆን፣ ይህ መሣሪያ በጭራሽ አያስቀምጠውም — ከስሩ ያሉት መስኮች (ስም፣ የመገናኛ ዝርዝሮች) ብቻ ለቀጣዩ ጊዜ ቅሬታ ለማቅረብ አስቀድሞ ለመሙላት እዚህ ይቀመጣሉ።",
++      "consentNotice": "ከላይ ያለው የፋይዳ መታወቂያ ቅሬታው ሲገመገም ማንነትዎን ያረጋግጣል። በነባሪነት በስክሪኑ ላይ የተደበቀ ሲሆን፣ ለቀጣዩ ጊዜ ቅሬታ ለማቅረብ አስቀድሞ ለመሙላት በዚህ መሣሪያ ላይ ይቀመጣል።",
+       "consentCheckboxLabel": "ብሔራዊ መታወቂያ ቁጥሬን ለማንነት ማረጋገጫ ለመስጠት እስማማለሁ።",
+-      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}። ወይም ለአሁን ዝለል።"
++      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።",
++      "invalidFields": "{count, plural, one {ይህ መስክ} other {እነዚህ መስኮች}} በትክክለኛው ቅርጸት አልተያዙም፦ {fields}።"
+     },
+     "success": {
+       "title": "መለያ ተፈጥሯል!",
+@@ -24,10 +24,12 @@
+   },
+   "submitGrievance": {
+     "identityStep": {
+-      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።"
++      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።",
++      "invalidFields": "{count, plural, one {ይህ መስክ} other {እነዚህ መስኮች}} በትክክለኛው ቅርጸት አልተያዙም፦ {fields}።"
+     },
+     "detailsStep": {
+-      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።"
++      "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።",
++      "descriptionTooShort": "መግለጫው ቢያንስ {min} ፊደላት ሊኖረው ይገባል (አሁን {count})።"
+     }
+   },
+   "commentsAndCommunication": {
+diff --git a/messages/en.json b/messages/en.json
+index ebf84dd..2c21b63 100644
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -10,11 +10,11 @@
+       "subtitle": "One more thing — tell us how you'll be submitting grievances, so we don't ask again later.",
+       "submitterTypeLabel": "Submitter Type",
+       "submitterTypePlaceholder": "Select Submitter Type",
+-      "skipForNow": "Skip for now",
+       "continue": "Continue",
+-      "consentNotice": "The Fayda ID above confirms your identity when a grievance is reviewed. It's masked on screen by default, and this device never stores it — only the fields below it (name, contact details) are kept here to prefill Submit Grievance next time.",
++      "consentNotice": "The Fayda ID above confirms your identity when a grievance is reviewed. It's masked on screen by default, and it's kept on this device to prefill Submit Grievance next time.",
+       "consentCheckboxLabel": "I consent to providing my national ID number for identity verification.",
+-      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}. Or skip for now."
++      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}.",
++      "invalidFields": "{count, plural, one {This field looks} other {These fields look}} incorrectly formatted: {fields}."
+     },
+     "success": {
+       "title": "Account Created!",
+@@ -24,10 +24,12 @@
+   },
+   "submitGrievance": {
+     "identityStep": {
+-      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}."
++      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}.",
++      "invalidFields": "{count, plural, one {This field looks} other {These fields look}} incorrectly formatted: {fields}."
+     },
+     "detailsStep": {
+-      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}."
++      "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}.",
++      "descriptionTooShort": "Description must be at least {min} characters (currently {count})."
+     }
+   },
+   "commentsAndCommunication": {
+diff --git a/messages/om.json b/messages/om.json
+index e9508dc..1faf4a0 100644
+--- a/messages/om.json
++++ b/messages/om.json
+@@ -10,11 +10,11 @@
+       "subtitle": "Wanti tokko hafe — akkaataa komii itti dhiheessitan nu beeksisaa, kanaafuu ammas isin hin gaafannu.",
+       "submitterTypeLabel": "Gosa Dhiheessituu",
+       "submitterTypePlaceholder": "Gosa Dhiheessituu Filadhu",
+-      "skipForNow": "Yeroo ammaa darbi",
+       "continue": "Itti fufi",
+-      "consentNotice": "Lakkoofsi ID Fayda armaan olii yeroo komiin ilaalamu eenyummaa keessan mirkaneessa. Bifa dhoksaan skiriinii irratti argama, meeshaan kunis gonkumaa hin kuusu — gabateewwan armaan gadii (maqaa, odeeffannoo qunnamtii) qofa yeroo itti aanu Komii Galchuu (Submit Grievance) dursanii guutuuf as kuufama.",
++      "consentNotice": "Lakkoofsi ID Fayda armaan olii yeroo komiin ilaalamu eenyummaa keessan mirkaneessa. Bifa dhoksaan skiriinii irratti argama, yeroo itti aanu Komii Galchuu (Submit Grievance) dursanii guutuuf meeshaa kana irratti ni kuufama.",
+       "consentCheckboxLabel": "Lakkoofsa ID biyyaalessaa koo mirkaneessa eenyummaaf kennuuf nan waliigala.",
+-      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}. Yookaan yeroo ammaa darbi."
++      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}.",
++      "invalidFields": "{count, plural, one {Gabateen kun} other {Gabateewwan kun}} bifa sirrii hin qabu: {fields}."
+     },
+     "success": {
+       "title": "Akkaawuntiin Uumameera!",
+@@ -24,10 +24,12 @@
+   },
+   "submitGrievance": {
+     "identityStep": {
+-      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}."
++      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}.",
++      "invalidFields": "{count, plural, one {Gabateen kun} other {Gabateewwan kun}} bifa sirrii hin qabu: {fields}."
+     },
+     "detailsStep": {
+-      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}."
++      "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}.",
++      "descriptionTooShort": "Ibsi yoo xiqqaate qubee {min} qabaachuu qaba (ammatti {count})."
+     }
+   },
+   "commentsAndCommunication": {
+diff --git a/src/app/(dashboard)/profile/page.tsx b/src/app/(dashboard)/profile/page.tsx
+new file mode 100644
+index 0000000..4d545d7
+--- /dev/null
++++ b/src/app/(dashboard)/profile/page.tsx
+@@ -0,0 +1,5 @@
++import ProfilePage from "@/features/profile/page";
++
++export default function Profile() {
++  return <ProfilePage />;
++}
+diff --git a/src/app/api/auth/login/route.ts b/src/app/api/auth/login/route.ts
+index 9f393dd..3fa76fa 100644
+--- a/src/app/api/auth/login/route.ts
++++ b/src/app/api/auth/login/route.ts
+@@ -35,7 +35,11 @@ export async function POST(request: Request) {
+   }
+ 
+   try {
+-    const pair = await callBackendAuth<TokenPair>('login', { usr, pwd, remember_me: rememberMe }, clientIp);
++    const pair = await callBackendAuth<TokenPair>(
++      '/api/v1/auth/login',
++      { usr, pwd, remember_me: rememberMe },
++      clientIp
++    );
+ 
+     const nextResponse = NextResponse.json({
+       success: true,
+diff --git a/src/app/api/auth/logout/route.ts b/src/app/api/auth/logout/route.ts
+index d6729a9..ab03535 100644
+--- a/src/app/api/auth/logout/route.ts
++++ b/src/app/api/auth/logout/route.ts
+@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
+   // it could still redeem it for a live session after "sign out".
+   if (refreshToken) {
+     try {
+-      await callBackendAuth('logout', { refresh_token: refreshToken }, clientIp);
++      await callBackendAuth('/api/v1/auth/logout', { refresh_token: refreshToken }, clientIp);
+     } catch (error) {
+       // Best-effort: a backend that's down must not trap someone in a session
+       // they asked to leave. The cookies are cleared below regardless.
+diff --git a/src/app/api/auth/register/route.ts b/src/app/api/auth/register/route.ts
+index 604d981..9ab492a 100644
+--- a/src/app/api/auth/register/route.ts
++++ b/src/app/api/auth/register/route.ts
+@@ -95,7 +95,11 @@ export async function POST(request: Request) {
+   }
+ 
+   try {
+-    await callBackendAuth<TokenPair>('register_user', { email, password, full_name, phone_number }, clientIp);
++    await callBackendAuth<TokenPair>(
++      '/api/v1/auth/register',
++      { email, password, full_name, phone_number },
++      clientIp
++    );
+     return NextResponse.json({ success: true });
+   } catch (error) {
+     if (error instanceof BackendAuthError) {
+diff --git a/src/components/layout/UserProfile.tsx b/src/components/layout/UserProfile.tsx
+index be5f5e1..ea7124a 100644
+--- a/src/components/layout/UserProfile.tsx
++++ b/src/components/layout/UserProfile.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ 
+ import { useState, useRef, useEffect } from 'react';
+-import { ChevronDown, Settings, LogOut } from 'lucide-react';
++import { ChevronDown, User, LogOut } from 'lucide-react';
+ import { useRouter } from 'next/navigation';
+ import { performLogout } from '@/features/auth/logout';
+ import { selectUser } from '@/features/auth/store/authSlice';
+@@ -86,14 +86,16 @@ export function UserProfile() {
+         </div>
+ 
+         <div className="py-2">
+-          <button className="w-full flex items-center gap-3 px-5 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+-            <Settings className="w-5 h-5 text-slate-700 stroke-[2]" />
++          <button
++            onClick={() => {
++              setIsOpen(false);
++              router.push('/profile');
++            }}
++            className="w-full flex items-center gap-3 px-5 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50 transition-colors"
++          >
++            <User className="w-5 h-5 text-slate-700 stroke-[2]" />
+             Profile
+           </button>
+-          <button className="w-full flex items-center gap-3 px-5 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+-            <Settings className="w-5 h-5 text-slate-700 stroke-[2]" />
+-            Settings
+-          </button>
+         </div>
+ 
+         <div className="py-2 border-t border-gray-100">
+diff --git a/src/components/submitter-identity/fields.test.ts b/src/components/submitter-identity/fields.test.ts
+new file mode 100644
+index 0000000..d4321fe
+--- /dev/null
++++ b/src/components/submitter-identity/fields.test.ts
+@@ -0,0 +1,76 @@
++import { describe, expect, it } from 'vitest';
++import { getFieldFormatErrors, getMissingRequiredFields } from './fields';
++
++describe('getMissingRequiredFields', () => {
++  it('lists labels of required fields left empty', () => {
++    const missing = getMissingRequiredFields('individual', { fullName: 'A Farmer' });
++    expect(missing).toContain('Fayda ID');
++    expect(missing).toContain('Contact Number');
++    expect(missing).not.toContain('Full Name');
++  });
++
++  it('skips a field named in hiddenFields even when empty', () => {
++    const missing = getMissingRequiredFields('individual', {}, ['fullName']);
++    expect(missing).not.toContain('Full Name');
++  });
++
++  it('treats a whitespace-only value the same as empty', () => {
++    const missing = getMissingRequiredFields('individual', { fullName: '   ' });
++    expect(missing).toContain('Full Name');
++  });
++
++  it('returns nothing for an unknown submitter type', () => {
++    expect(getMissingRequiredFields('not-a-real-type', {})).toEqual([]);
++  });
++});
++
++describe('getFieldFormatErrors', () => {
++  it('accepts a well-formed Fayda ID', () => {
++    expect(getFieldFormatErrors('individual', { faydaId: '1234-5678-9012' })).toEqual([]);
++  });
++
++  it('rejects a Fayda ID shorter than the backend minimum', () => {
++    const errors = getFieldFormatErrors('individual', { faydaId: 'ab' });
++    expect(errors.some((e) => e.includes('Fayda ID'))).toBe(true);
++  });
++
++  it('rejects a Fayda ID with disallowed characters', () => {
++    const errors = getFieldFormatErrors('individual', { faydaId: '1234 5678!!' });
++    expect(errors.some((e) => e.includes('Fayda ID'))).toBe(true);
++  });
++
++  it('checks representativeFaydaId / officialFaydaId under the same rule as faydaId', () => {
++    expect(getFieldFormatErrors('cooperative', { representativeFaydaId: 'ab' }).length).toBe(1);
++    expect(getFieldFormatErrors('woreda_kebele', { officialFaydaId: 'valid-id-123' }).length).toBe(0);
++  });
++
++  it('validates registrationNumber only for the types that collect it', () => {
++    expect(getFieldFormatErrors('cooperative', { registrationNumber: '!!' }).length).toBe(1);
++    expect(getFieldFormatErrors('cooperative', { registrationNumber: 'COOP-2024-001' }).length).toBe(0);
++    // individual has no registrationNumber field at all - an arbitrary value under that key is ignored, not validated
++    expect(getFieldFormatErrors('individual', { registrationNumber: '!!' })).toEqual([]);
++  });
++
++  it('validates email format when a value is present', () => {
++    expect(getFieldFormatErrors('individual', { email: 'not-an-email' }).length).toBe(1);
++    expect(getFieldFormatErrors('individual', { email: 'farmer@example.com' })).toEqual([]);
++  });
++
++  it('validates phoneNumber against the same 10-digit rule the account step uses', () => {
++    expect(getFieldFormatErrors('individual', { phoneNumber: '123' }).length).toBe(1);
++    expect(getFieldFormatErrors('individual', { phoneNumber: '0912345678' })).toEqual([]);
++  });
++
++  it('skips an empty optional field rather than reporting it as invalid', () => {
++    expect(getFieldFormatErrors('individual', { email: '' })).toEqual([]);
++    expect(getFieldFormatErrors('individual', {})).toEqual([]);
++  });
++
++  it('skips a field named in hiddenFields even if its value is malformed', () => {
++    expect(getFieldFormatErrors('individual', { faydaId: 'ab' }, ['faydaId'])).toEqual([]);
++  });
++
++  it('returns nothing for an unknown submitter type', () => {
++    expect(getFieldFormatErrors('not-a-real-type', { faydaId: 'ab' })).toEqual([]);
++  });
++});
+diff --git a/src/components/submitter-identity/fields.ts b/src/components/submitter-identity/fields.ts
+index 60da211..ada7ee5 100644
+--- a/src/components/submitter-identity/fields.ts
++++ b/src/components/submitter-identity/fields.ts
+@@ -11,6 +11,7 @@ import { FIELDS as NGO_FIELDS } from "./SI-NGOForm";
+ import { FIELDS as WOREDA_KEBELE_FIELDS } from "./SI-WoredaKebeleForm";
+ import { FIELDS as DEVELOPMENT_AGENT_FIELDS } from "./SI-DevelopmentAgentForm";
+ import type { SIFieldMeta } from "./SI-types";
++import { PHONE_NUMBER_REGEX } from "@/lib/validation/phone";
+ 
+ /** Which field set applies to each submitter type. */
+ export const SI_FIELDS_BY_TYPE: Record<string, SIFieldMeta[]> = {
+@@ -55,3 +56,49 @@ export function getMissingRequiredFields(
+     .filter((field) => field.required && !hiddenFields.includes(field.key) && !values[field.key]?.trim())
+     .map((field) => field.label);
+ }
++
++// Mirrors oan_grievance_service/services/identity.py's FAYDA_PATTERN /
++// REGISTRATION_PATTERN exactly (same 6-30 / 3-60 char, alphanumeric-plus-
++// separator shape) — the backend enforces these once a grievance is
++// actually filed (grievance.submit isn't wired up on this branch yet, but
++// the fields collected here go straight into that same call once it is).
++// A format the backend will reject is worth catching here first, rather
++// than as a confusing rejection once that wiring lands.
++const FAYDA_PATTERN = /^(?=.{6,30}$)[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
++const REGISTRATION_PATTERN = /^(?=.{3,60}$)[A-Za-z0-9]+(?:[-/][A-Za-z0-9]+)*$/;
++// Practical, not RFC-exhaustive — same bar the browser's own
++// type="email" validation already sets, just enforced explicitly since
++// these fields render as type="text" (see SI-*Form.tsx).
++const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
++
++const ID_FIELD_KEYS = ["faydaId", "representativeFaydaId", "officialFaydaId"];
++
++/**
++ * Labels of fields whose *value* (not presence — see `getMissingRequiredFields`
++ * for that) doesn't match what the backend will eventually require, paired
++ * with why. Only checks fields that have a value; an empty optional field is
++ * `getMissingRequiredFields`'s concern, not this one's.
++ */
++export function getFieldFormatErrors(
++  submitterType: string,
++  values: Record<string, string>,
++  hiddenFields: readonly string[] = []
++): string[] {
++  const errors: string[] = [];
++  for (const field of SI_FIELDS_BY_TYPE[submitterType] ?? []) {
++    if (hiddenFields.includes(field.key)) continue;
++    const value = values[field.key]?.trim();
++    if (!value) continue;
++
++    if (ID_FIELD_KEYS.includes(field.key) && !FAYDA_PATTERN.test(value)) {
++      errors.push(`${field.label} (6-30 letters/numbers, hyphens allowed between)`);
++    } else if (field.key === "registrationNumber" && !REGISTRATION_PATTERN.test(value)) {
++      errors.push(`${field.label} (3-60 letters/numbers, hyphens or slashes allowed between)`);
++    } else if (field.key === "email" && !EMAIL_PATTERN.test(value)) {
++      errors.push(`${field.label} (not a valid email address)`);
++    } else if (field.key === "phoneNumber" && !PHONE_NUMBER_REGEX.test(value)) {
++      errors.push(`${field.label} (10 digits, e.g. 0912345678)`);
++    }
++  }
++  return errors;
++}
+diff --git a/src/features/all-grievances/detail-sidebar-panel/components/AttachmentsList.tsx b/src/features/all-grievances/detail-sidebar-panel/components/AttachmentsList.tsx
+new file mode 100644
+index 0000000..6b2b10d
+--- /dev/null
++++ b/src/features/all-grievances/detail-sidebar-panel/components/AttachmentsList.tsx
+@@ -0,0 +1,179 @@
++"use client";
++
++import { useEffect, useState } from "react";
++import { Paperclip, Download, Loader2, AlertTriangle, FileText } from "lucide-react";
++import {
++  getAttachments,
++  getAttachmentDownloadInfo,
++  fetchAttachmentBlobUrl,
++  SCAN_STATUS,
++  type AttachmentRow,
++} from "@/lib/attachments";
++import { logger } from "@/lib/logger";
++
++// Flip this once fetchAttachmentBlobUrl's known 401 gap (see attachments.ts)
++// is actually fixed server-side — a single point to re-enable the control
++// rather than deleting/re-adding the disabled prop by hand.
++const DOWNLOAD_DISABLED = true;
++
++function formatSize(bytes: number): string {
++  if (bytes < 1024) return `${bytes} B`;
++  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
++  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
++}
++
++function scanBadge(row: AttachmentRow) {
++  if (row.scan_status === SCAN_STATUS.CLEAN) {
++    return <span className="text-[11px] font-semibold text-[#16A34A] bg-green-50 px-2 py-0.5 rounded-full">Clean</span>;
++  }
++  if (row.scan_status === SCAN_STATUS.INFECTED) {
++    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Infected</span>;
++  }
++  return <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">Scanning…</span>;
++}
++
++/**
++ * Real attachment list + download, wired to the backend's REST routes
++ * (GET /api/v1/grievances/<id>/attachments, GET /api/v1/attachments/<id>/download).
++ * `grievance` is the real backend document name — the surrounding detail
++ * sidebar is backend-driven too (see `mapGrievance.ts`'s `id: item.name`),
++ * not mock data, so this is live against production data as soon as it
++ * mounts.
++ *
++ * Download is disabled unconditionally right now (not just gated on scan
++ * status): `fetchAttachmentBlobUrl` always 401s, a known backend gap (see
++ * its own doc comment in attachments.ts) — showing an enabled control for
++ * an action that cannot currently succeed would just make every user hit
++ * "Could not download this file right now."
++ */
++export function AttachmentsList({ grievance }: { grievance: string }) {
++  const [rows, setRows] = useState<AttachmentRow[]>([]);
++  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
++  const [downloadingId, setDownloadingId] = useState<string | null>(null);
++  const [downloadError, setDownloadError] = useState<string | null>(null);
++
++  useEffect(() => {
++    let cancelled = false;
++    // Resets to "loading" when `grievance` changes so a stale ready/error
++    // state from the previous id doesn't flash while the new fetch is in
++    // flight — not derivable from render since the reset must happen once
++    // per identity change, not on every render.
++    /* eslint-disable-next-line react-hooks/set-state-in-effect */
++    setStatus("loading");
++    getAttachments(grievance)
++      .then((data) => {
++        if (cancelled) return;
++        setRows(data);
++        setStatus("ready");
++      })
++      .catch((error) => {
++        if (cancelled) return;
++        logger.error("Failed to load attachments:", error);
++        setStatus("error");
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, [grievance]);
++
++  const handleDownload = async (row: AttachmentRow) => {
++    setDownloadingId(row.name);
++    setDownloadError(null);
++    try {
++      const info = await getAttachmentDownloadInfo(row.name);
++      const blobUrl = await fetchAttachmentBlobUrl(info.file_url);
++      const link = document.createElement("a");
++      link.href = blobUrl;
++      link.download = info.file_name;
++      document.body.appendChild(link);
++      link.click();
++      link.remove();
++      URL.revokeObjectURL(blobUrl);
++    } catch (error) {
++      logger.error("Failed to download attachment:", error);
++      // See the KNOWN GAP note on `fetchAttachmentBlobUrl` — this currently
++      // always fails, since `/private/files/*` isn't reachable with this
++      // app's Bearer auth yet. Surfaced here rather than failing silently.
++      setDownloadError("Could not download this file right now.");
++    } finally {
++      setDownloadingId(null);
++    }
++  };
++
++  return (
++    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm overflow-hidden flex flex-col">
++      <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
++        <div className="w-6 flex justify-center">
++          <Paperclip className="h-5 w-5 text-indigo-600" strokeWidth={2.5} />
++        </div>
++        <h3 className="text-xl font-bold text-[#141F2B]">Attachments</h3>
++      </div>
++
++      <div className="px-5 py-3">
++        {status === "loading" && (
++          <div role="status" className="flex items-center gap-2 py-4 text-gray-500 text-sm">
++            <Loader2 className="w-4 h-4 animate-spin" />
++            Loading attachments…
++          </div>
++        )}
++
++        {status === "error" && (
++          <div role="alert" className="flex items-center gap-2 py-4 text-red-600 text-sm">
++            <AlertTriangle className="w-4 h-4" />
++            Could not load attachments for this case.
++          </div>
++        )}
++
++        {status === "ready" && rows.length === 0 && (
++          <p role="status" className="py-4 text-sm text-gray-500">No attachments on this case.</p>
++        )}
++
++        {downloadError && (
++          <div role="alert" className="flex items-center gap-2 py-2 text-red-600 text-xs">
++            <AlertTriangle className="w-3.5 h-3.5" />
++            {downloadError}
++          </div>
++        )}
++
++        {status === "ready" &&
++          rows.map((row) => (
++            <div
++              key={row.name}
++              className="flex items-center justify-between py-3 border-b border-gray-100 last:border-b-0"
++            >
++              <div className="flex items-center gap-3 min-w-0">
++                <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
++                  <FileText className="h-4 w-4" />
++                </div>
++                <div className="min-w-0">
++                  <p className="text-sm font-semibold text-gray-900 truncate">{row.file_name}</p>
++                  <div className="flex items-center gap-2 mt-0.5">
++                    <span className="text-xs text-gray-500">{formatSize(row.size_bytes)}</span>
++                    {scanBadge(row)}
++                  </div>
++                </div>
++              </div>
++              <button
++                onClick={() => handleDownload(row)}
++                disabled={!row.servable || downloadingId === row.name || DOWNLOAD_DISABLED}
++                title={
++                  DOWNLOAD_DISABLED
++                    ? "Download isn't available yet (backend gap — file bytes aren't reachable through this app's auth)"
++                    : row.servable
++                      ? "Download"
++                      : "Not available until the scan completes"
++                }
++                className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
++              >
++                {downloadingId === row.name ? (
++                  <Loader2 className="h-4 w-4 animate-spin" />
++                ) : (
++                  <Download className="h-4 w-4" />
++                )}
++              </button>
++            </div>
++          ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/features/all-grievances/detail-sidebar-panel/page.tsx b/src/features/all-grievances/detail-sidebar-panel/page.tsx
+index 387970a..6b0a628 100644
+--- a/src/features/all-grievances/detail-sidebar-panel/page.tsx
++++ b/src/features/all-grievances/detail-sidebar-panel/page.tsx
+@@ -6,6 +6,7 @@ import { CaseManagement } from './components/CaseManagement';
+ import { SubmitterDetails } from './components/SubmitterDetails';
+ import { ThreadSummary } from './components/ThreadSummary';
+ import { ResponseForm } from './components/ResponseForm';
++import { AttachmentsList } from './components/AttachmentsList';
+ import { useIsOfficerOrAdmin } from '@/features/auth/hooks/useIsOfficerOrAdmin';
+ 
+ export function GrievanceDetailSidebar({
+@@ -50,6 +51,7 @@ export function GrievanceDetailSidebar({
+               <CaseManagement canManageCase={canManageCase} />
+               <SubmitterDetails grievance={grievance} />
+               <ThreadSummary canManageCase={canManageCase} />
++              <AttachmentsList grievance={grievance.id} />
+             </div>
+           </div>
+         </div>
+diff --git a/src/features/auth/api/authApi.ts b/src/features/auth/api/authApi.ts
+index dce8239..83e0994 100644
+--- a/src/features/auth/api/authApi.ts
++++ b/src/features/auth/api/authApi.ts
+@@ -24,6 +24,7 @@ export interface BackendAuthMeData {
+       administrative_unit?: string | null;
+       contact_email?: string | null;
+       contact_mobile?: string | null;
++      department?: string | null;
+       fayda_id?: string | null;
+       full_name?: string | null;
+       identity_scheme?: string | null;
+@@ -33,6 +34,7 @@ export interface BackendAuthMeData {
+       profile_id?: string | null;
+       registration_number?: string | null;
+       role?: string | null;
++      role_level?: string | null;
+       type?: string | null;
+     };
+     [key: string]: unknown;
+@@ -40,8 +42,6 @@ export interface BackendAuthMeData {
+   [key: string]: unknown;
+ }
+ 
+-export type BackendAuthMeResponse = BackendAuthMeData | { data?: BackendAuthMeData; message?: string; status?: string };
+-
+ export async function loginUser({ usr, pwd, rememberMe = false }: LoginCredentials): Promise<User> {
+   const res = await fetch('/api/auth/login', {
+     method: 'POST',
+@@ -121,17 +121,24 @@ export async function sendHeartbeat(): Promise<void> {
+ }
+ 
+ /**
+- * Restores the user session from the backend /api/v1/auth/me endpoint via proxy.
+- * Only extracts needed profile and identity fields; discards unnecessary backend metadata/claims.
++ * Fetches and validates /api/v1/auth/me. `fetchApi` already flattens the
++ * response envelope (`.data`/`.message.data`) before returning, so what
++ * comes back here is already the flat shape — no further unwrapping needed.
+  */
+-export async function getMe(): Promise<User> {
+-  const res = await fetchApi<BackendAuthMeResponse>('/api/v1/auth/me', { method: 'GET' });
+-  const d: BackendAuthMeData | undefined = (res as { data?: BackendAuthMeData })?.data ?? (res as BackendAuthMeData);
+-
++async function fetchAndValidateMe(): Promise<BackendAuthMeData> {
++  const d = await fetchApi<BackendAuthMeData>('/api/v1/auth/me', { method: 'GET' });
+   if (!d || (!d.user && !d.login_email && !d.full_name)) {
+     throw new Error(AUTH_MESSAGES.sessionExpired);
+   }
++  return d;
++}
+ 
++/**
++ * Restores the user session from the backend /api/v1/auth/me endpoint via proxy.
++ * Only extracts needed profile and identity fields; discards unnecessary backend metadata/claims.
++ */
++export async function getMe(): Promise<User> {
++  const d = await fetchAndValidateMe();
+   const grievanceProfile = d.profiles?.grievance;
+   const fullName = d.full_name || grievanceProfile?.full_name || d.login_email || d.user || 'User';
+   const email = d.login_email || d.user || '';
+@@ -152,3 +159,15 @@ export async function getMe(): Promise<User> {
+     preferred_language: grievanceProfile?.preferred_language || undefined,
+   };
+ }
++
++/**
++ * The full, unmapped /api/v1/auth/me response — for the Profile page only.
++ * `getMe()` above deliberately narrows this down to the slim `User` shape
++ * Redux carries everywhere else (header, prefill, etc.); this is for the one
++ * screen that needs the rest (role, department, registration number, and so
++ * on) and would rather read it straight from the backend than grow `User`
++ * with fields nothing else uses.
++ */
++export async function getFullProfile(): Promise<BackendAuthMeData> {
++  return fetchAndValidateMe();
++}
+diff --git a/src/features/auth/components/RegisterForm.tsx b/src/features/auth/components/RegisterForm.tsx
+index 893c238..1cda6cb 100644
+--- a/src/features/auth/components/RegisterForm.tsx
++++ b/src/features/auth/components/RegisterForm.tsx
+@@ -1,7 +1,7 @@
+ 'use client';
+ 
+ import { registerUser } from '@/features/auth/api/authApi';
+-import { getMissingRequiredFields } from '@/components/submitter-identity/fields';
++import { getMissingRequiredFields, getFieldFormatErrors } from '@/components/submitter-identity/fields';
+ import { saveSubmitterProfile } from '@/lib/submitterProfile';
+ import { validatePassword } from '@/lib/validation/password';
+ import { PHONE_NUMBER_REGEX, stripLeadingZero } from '@/lib/validation/phone';
+@@ -112,7 +112,7 @@ export function RegisterForm() {
+ 
+   const handleProfileSubmit = () => {
+     if (!submitterType) {
+-      setProfileError('Select a submitter type to continue, or skip for now.');
++      setProfileError('Select a submitter type to continue.');
+       return;
+     }
+     const hiddenFields = ALREADY_COLLECTED_FIELDS_BY_TYPE[submitterType] ?? [];
+@@ -121,6 +121,11 @@ export function RegisterForm() {
+       setProfileError(t('missingFields', { count: missing.length, fields: missing.join(', ') }));
+       return;
+     }
++    const invalid = getFieldFormatErrors(submitterType, identityValues, hiddenFields);
++    if (invalid.length > 0) {
++      setProfileError(t('invalidFields', { count: invalid.length, fields: invalid.join(', ') }));
++      return;
++    }
+     setProfileError(null);
+     // Submit Grievance's own Step 1 isn't pre-filterable to just the "new"
+     // fields the way this page is — it always shows the full per-type form.
+@@ -155,7 +160,6 @@ export function RegisterForm() {
+         profileError={profileError}
+         consentChecked={consentChecked}
+         onConsentChange={setConsentChecked}
+-        onSkip={() => setStep('success')}
+         onSubmit={handleProfileSubmit}
+       />
+     );
+diff --git a/src/features/auth/components/register/ProfileStep.tsx b/src/features/auth/components/register/ProfileStep.tsx
+index bdb9842..f7906ef 100644
+--- a/src/features/auth/components/register/ProfileStep.tsx
++++ b/src/features/auth/components/register/ProfileStep.tsx
+@@ -30,7 +30,6 @@ export interface ProfileStepProps {
+   profileError: string | null;
+   consentChecked: boolean;
+   onConsentChange: (checked: boolean) => void;
+-  onSkip: () => void;
+   onSubmit: () => void;
+ }
+ 
+@@ -38,8 +37,7 @@ export interface ProfileStepProps {
+  * Step 2 of registration — submitter identity, including the consent
+  * gate for collecting a national ID number. The ID asked for here (Fayda ID
+  * or a per-type variant) is government identity data, so continuing past
+- * this step requires an explicit checked box, not just filling the fields —
+- * "Skip for now" bypasses both, since skipping means none of it is collected.
++ * this step requires an explicit checked box, not just filling the fields.
+  *
+  * `consentChecked` is owned by the parent (RegisterForm), not local state
+  * here — so that switching submitter type can reset it alongside
+@@ -55,7 +53,6 @@ export function ProfileStep({
+   profileError,
+   consentChecked,
+   onConsentChange,
+-  onSkip,
+   onSubmit,
+ }: ProfileStepProps) {
+   const IdentityForm = SUBMITTER_TYPE_FORMS[submitterType];
+@@ -122,14 +119,7 @@ export function ProfileStep({
+         </div>
+       )}
+ 
+-      <div className="flex items-center justify-between pt-2">
+-        <button
+-          type="button"
+-          onClick={onSkip}
+-          className="text-[14px] font-bold text-gray-500 hover:text-gray-700"
+-        >
+-          {t('skipForNow')}
+-        </button>
++      <div className="flex items-center justify-end pt-2">
+         <button
+           type="button"
+           onClick={onSubmit}
+diff --git a/src/features/auth/rbac.ts b/src/features/auth/rbac.ts
+index cc74f00..293f6c6 100644
+--- a/src/features/auth/rbac.ts
++++ b/src/features/auth/rbac.ts
+@@ -50,8 +50,10 @@ export type Role = (typeof ROLES)[keyof typeof ROLES];
+  * `/no-access` must stay here: it's `DEFAULT_HOME_ROUTE` below, the landing
+  * page for a role that matches nothing in `ROUTE_ROLES` — if it required a
+  * role itself, that user would bounce off it straight back to itself.
++ * `/profile` is here too: it's every signed-in user's own account page, not
++ * a role-specific dashboard screen, so every role needs it open.
+  */
+-const UNRESTRICTED_ROUTES = ['/no-access'];
++const UNRESTRICTED_ROUTES = ['/no-access', '/profile'];
+ 
+ function isUnrestrictedRoute(pathname: string): boolean {
+   return findMatchingRoute(pathname, UNRESTRICTED_ROUTES) !== undefined;
+diff --git a/src/features/profile/page.tsx b/src/features/profile/page.tsx
+new file mode 100644
+index 0000000..c2f97e2
+--- /dev/null
++++ b/src/features/profile/page.tsx
+@@ -0,0 +1,191 @@
++"use client";
++
++import { useEffect, useId, useState } from "react";
++import { useAppSelector } from "@/store/hooks";
++import { selectUser } from "@/features/auth/store/authSlice";
++import { getFullProfile, type BackendAuthMeData } from "@/features/auth/api/authApi";
++import { logger } from "@/lib/logger";
++import { UserCircle, Loader2, AlertTriangle, Info, Eye, EyeOff } from "lucide-react";
++
++function initialsFor(name: string): string {
++  const parts = name.trim().split(/\s+/).filter(Boolean);
++  const letters = parts.slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "");
++  return letters.join("") || "U";
++}
++
++/** A stored value, or an honest admission that there isn't one — same convention as A2C's profile modal. */
++function displayValue(value: string | null | undefined): string {
++  return value && value.trim() ? value : "Not provided";
++}
++
++// readOnly, not disabled: a disabled input is pulled out of the tab order
++// and inconsistently announced by screen readers, so it makes the entire
++// section unreachable by keyboard. readOnly keeps it focusable and
++// selectable (for copying a value out) while still refusing edits.
++const lockedFieldClass = "w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-600";
++
++function Field({ label, value }: { label: string; value: string | null | undefined }) {
++  const id = useId();
++  return (
++    <div>
++      <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1.5">{label}</label>
++      <input id={id} type="text" value={displayValue(value)} readOnly className={lockedFieldClass} />
++    </div>
++  );
++}
++
++/**
++ * Same masked-by-default + explicit-reveal treatment `SIMaskedIdField` gives
++ * a Fayda ID at registration — a government ID number gets the same
++ * shoulder-surfing/screen-share protection a password does, here too, not
++ * plaintext on first paint just because this instance is read-only rather
++ * than editable. Only Fayda ID gets this: registration_number (an
++ * organisation's registration, not a person's national ID) was never
++ * treated as sensitive at registration either — see SI-CooperativeFPOForm.tsx,
++ * a plain input, not SIMaskedIdField.
++ */
++function MaskedField({ label, value }: { label: string; value: string | null | undefined }) {
++  const id = useId();
++  const [revealed, setRevealed] = useState(false);
++  const hasValue = Boolean(value && value.trim());
++  return (
++    <div>
++      <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1.5">{label}</label>
++      <div className="relative">
++        <input
++          id={id}
++          type={revealed ? "text" : "password"}
++          value={displayValue(value)}
++          readOnly
++          className={`${lockedFieldClass} pr-10`}
++        />
++        {hasValue && (
++          <button
++            type="button"
++            onClick={() => setRevealed((prev) => !prev)}
++            aria-label={revealed ? `Hide ${label}` : `Show ${label}`}
++            className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
++          >
++            {revealed ? <EyeOff size={16} /> : <Eye size={16} />}
++          </button>
++        )}
++      </div>
++    </div>
++  );
++}
++
++export default function ProfilePage() {
++  const user = useAppSelector(selectUser);
++  const [profile, setProfile] = useState<BackendAuthMeData | null>(null);
++  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
++
++  useEffect(() => {
++    let cancelled = false;
++    getFullProfile()
++      .then((data) => {
++        if (cancelled) return;
++        setProfile(data);
++        setStatus("ready");
++      })
++      .catch((error) => {
++        if (cancelled) return;
++        logger.error("Failed to load profile:", error);
++        setStatus("error");
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, []);
++
++  const grievanceProfile = profile?.profiles?.grievance;
++  const displayName = profile?.full_name || user?.email || "User";
++  const initials = initialsFor(displayName);
++  // Same fallback authApi.ts's getMe() uses for Redux's `user.mobile_no` —
++  // kept in sync so this page doesn't show "Not provided" for a value the
++  // header/rest of the app already displays correctly for the same account.
++  const mobileNo = profile?.mobile_no || grievanceProfile?.contact_mobile;
++
++  return (
++    <div className="flex flex-col gap-6 font-sans pb-2">
++      <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)]">
++        <div className="flex items-center gap-3 mb-1">
++          <UserCircle className="w-6 h-6 text-[#0b8535]" />
++          <h1 className="text-2xl font-bold text-gray-900">Profile</h1>
++        </div>
++        <p className="text-[15px] text-gray-500 font-medium">Your account details.</p>
++      </div>
++
++      {status === "loading" && (
++        <div role="status" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-8 flex flex-col items-center justify-center">
++          <Loader2 className="w-8 h-8 text-[#0b8535] animate-spin mb-4" />
++          <p className="text-gray-500 text-sm">Loading profile…</p>
++        </div>
++      )}
++
++      {status === "error" && (
++        <div role="alert" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6 flex items-center gap-3 text-red-600 text-sm">
++          <AlertTriangle className="w-5 h-5 shrink-0" />
++          Could not load your profile right now.
++        </div>
++      )}
++
++      {status === "ready" && (
++        <>
++          {/* Personal Information */}
++          <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm">
++            <div className="p-6 pb-5 border-b border-gray-200">
++              <h3 className="text-lg font-bold text-gray-800">Personal Information</h3>
++              <p className="text-sm text-gray-500 mt-1 flex items-center gap-1.5">
++                <Info className="w-3.5 h-3.5 shrink-0" />
++                Editing isn&apos;t available yet — these fields are read-only for now.
++              </p>
++            </div>
++
++            <div className="flex flex-col md:flex-row gap-8 p-6">
++              <div className="flex flex-col items-center justify-center min-w-[200px]">
++                <div className="w-24 h-24 rounded-full bg-[#10b981] flex items-center justify-center text-white text-3xl font-bold shadow-sm">
++                  {initials}
++                </div>
++                <h4 className="mt-4 font-bold text-gray-900 text-center">{displayName}</h4>
++                <p className="text-xs text-gray-500 mt-1 text-center">
++                  {user && user.roles.length > 0 ? user.roles.join(", ") : "No role assigned"}
++                </p>
++              </div>
++
++              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
++                <Field label="Full Name" value={profile?.full_name} />
++                <Field label="Email" value={profile?.login_email} />
++                <Field label="Phone Number" value={mobileNo} />
++                <Field label="Preferred Language" value={grievanceProfile?.preferred_language} />
++              </div>
++            </div>
++          </section>
++
++          {/* Account Information — namespaced under profiles.grievance:
++              submitter identity for a submitter, role/scope for staff. */}
++          {grievanceProfile && (
++            <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6">
++              <h3 className="text-lg font-bold text-gray-800 mb-6">Account Information</h3>
++              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
++                <Field label="Account Type" value={grievanceProfile.type} />
++                <Field label="Role" value={grievanceProfile.role} />
++                {grievanceProfile.fayda_id && <MaskedField label="Fayda ID" value={grievanceProfile.fayda_id} />}
++                {grievanceProfile.registration_number && (
++                  <Field label="Registration Number" value={grievanceProfile.registration_number} />
++                )}
++                {grievanceProfile.department && <Field label="Department" value={grievanceProfile.department} />}
++                {grievanceProfile.role_level && <Field label="Role Level" value={grievanceProfile.role_level} />}
++                {grievanceProfile.administrative_area && (
++                  <Field label="Administrative Area" value={grievanceProfile.administrative_area} />
++                )}
++                {grievanceProfile.administrative_unit && (
++                  <Field label="Administrative Unit" value={grievanceProfile.administrative_unit} />
++                )}
++              </div>
++            </section>
++          )}
++        </>
++      )}
++    </div>
++  );
++}
+diff --git a/src/features/submit-grievance/components/GrievanceDetailsCard.tsx b/src/features/submit-grievance/components/GrievanceDetailsCard.tsx
+index 5f69aea..ef2726c 100644
+--- a/src/features/submit-grievance/components/GrievanceDetailsCard.tsx
++++ b/src/features/submit-grievance/components/GrievanceDetailsCard.tsx
+@@ -2,7 +2,7 @@
+ 
+ import React, { useEffect, useState, useRef } from "react";
+ import { useTranslations } from "next-intl";
+-import { FileText, Info, Save, ArrowRight, ArrowLeft, Folder, IdCard, Eye, Trash2, X } from "lucide-react";
++import { FileText, Info, Save, ArrowRight, ArrowLeft, Folder, IdCard, Eye, Trash2, X, Loader2, AlertTriangle } from "lucide-react";
+ import { ErrorAlert } from "@/components/ui/ErrorAlert";
+ import { useAppDispatch, useAppSelector } from "@/store/hooks";
+ import {
+@@ -23,10 +23,14 @@ import {
+   findWoredaNode,
+ } from "@/features/metadata";
+ import { AnimatedSelect } from "@/components/submitter-identity/SI-Dropdown";
++import { uploadAttachment, SCAN_STATUS, type ScanStatus } from "@/lib/attachments";
++import { saveDraft } from "@/lib/drafts";
++import { logger } from "@/lib/logger";
+ 
+ interface GrievanceDetailsCardProps {
+   onNext: () => void;
+   onBack: () => void;
++  clientUuid: string;
+   serviceCategory: string;
+   setServiceCategory: (value: string) => void;
+   grievanceType: string;
+@@ -43,11 +47,27 @@ interface GrievanceDetailsCardProps {
+   setDescription: (value: string) => void;
+   uploadedFile: File | null;
+   setUploadedFile: (file: File | null) => void;
++  // The attachment's backend identity — owned by page.tsx, not local state
++  // here, so it survives this component unmounting on every Step 1<->2
++  // navigation and so Step 3's review card can see it too. See page.tsx's
++  // doc comment on its `attachmentId` state for why: `draft.load`'s own
++  // attachment list can't see an attachment uploaded through this wizard
++  // (files attach to the Grievance Attachment doc, not directly to the
++  // Grievance Draft), so a resumed draft's attachment comes back through
++  // this same `payload`-persisted metadata instead, with no local `File`
++  // blob to read a name off or preview.
++  attachmentId: string | null;
++  setAttachmentId: (id: string | null) => void;
++  scanStatus: ScanStatus | null;
++  setScanStatus: (status: ScanStatus | null) => void;
++  attachmentFileName: string | null;
++  setAttachmentFileName: (name: string | null) => void;
+ }
+ 
+ export function GrievanceDetailsCard({
+   onNext,
+   onBack,
++  clientUuid,
+   serviceCategory,
+   setServiceCategory,
+   grievanceType,
+@@ -64,6 +84,12 @@ export function GrievanceDetailsCard({
+   setDescription,
+   uploadedFile,
+   setUploadedFile,
++  attachmentId,
++  setAttachmentId,
++  scanStatus,
++  setScanStatus,
++  attachmentFileName,
++  setAttachmentFileName,
+ }: GrievanceDetailsCardProps) {
+   const t = useTranslations("submitGrievance.detailsStep");
+   const dispatch = useAppDispatch();
+@@ -153,6 +179,18 @@ export function GrievanceDetailsCard({
+   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+   const fileInputRef = useRef<HTMLInputElement>(null);
+ 
++  // attachmentId/scanStatus/attachmentFileName are owned by page.tsx now —
++  // see this component's props doc comment. `scanStatus` mirrors the
++  // backend's verdict (Pending/Clean/Infected) rather than the earlier
++  // hardcoded placeholder text, since the file isn't actually servable
++  // until it comes back Clean.
++  const [uploadState, setUploadState] = useState<"idle" | "uploading" | "error">("idle");
++  // `submit_document` with a `client_uuid` requires the Grievance Draft to
++  // already exist server-side — this fires once, right before the first
++  // upload, rather than on every file selection.
++  const draftEnsuredRef = useRef(false);
++  const [draftSaveState, setDraftSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
++
+   // One object URL per uploaded file, created once and released — not
+   // regenerated (and leaked) on every unrelated re-render. This has to be an
+   // effect, not state derived during render: `createObjectURL` allocates a
+@@ -172,6 +210,66 @@ export function GrievanceDetailsCard({
+   }, [uploadedFile]);
+   /* eslint-enable react-hooks/set-state-in-effect */
+ 
++  // "Saved"/"Retry Save" is a snapshot of the save that already happened —
++  // without this, editing a field right after a successful save leaves the
++  // button reading "Saved" indefinitely while the new edit sits unsaved,
++  // telling the user something true about the past and false about the
++  // present. Adjusted during render rather than in an effect (React's own
++  // recommended pattern for "reset state when an input changes" —
++  // https://react.dev/learn/you-might-not-need-an-effect — an effect here
++  // would just cause an extra render pass to do the same thing) by
++  // comparing against a snapshot of the last render's tracked fields. Only
++  // resets away from a settled state (saved/error); doesn't touch "saving"
++  // itself. `attachmentFileName`, not `attachmentId`/`scanStatus`, is the
++  // attachment signal here — it changes exactly when a file is picked,
++  // removed, or the draft resumes one, without also firing mid-upload as
++  // `scanStatus` transitioning Pending -> Clean would.
++  const draftPayloadSnapshot = JSON.stringify([
++    serviceCategory, grievanceType, region, zone, woreda, kebele, description, attachmentFileName,
++  ]);
++  const [lastDraftPayloadSnapshot, setLastDraftPayloadSnapshot] = useState(draftPayloadSnapshot);
++  if (draftPayloadSnapshot !== lastDraftPayloadSnapshot) {
++    setLastDraftPayloadSnapshot(draftPayloadSnapshot);
++    if (draftSaveState === "saved" || draftSaveState === "error") setDraftSaveState("idle");
++  }
++
++  // Shared by the explicit Save Draft button, the implicit ensure-before-
++  // first-upload save, and the auto-save right after a successful upload —
++  // all three need the same current-field snapshot, so whichever fires
++  // doesn't overwrite one of the others' (or a resumed draft's) data with a
++  // stale or empty payload. `attachmentOverride` is for the post-upload
++  // save specifically: `result`/`file` there are fresher than this render's
++  // `attachmentId`/`uploadedFile` closure, since the state setters that would
++  // update them haven't necessarily re-rendered yet.
++  const currentDraftPayload = (attachmentOverride?: {
++    attachmentId: string | null;
++    fileName: string | null;
++    scanStatus: ScanStatus | null;
++  }) => ({
++    serviceCategory,
++    grievanceType,
++    region,
++    zone,
++    woreda,
++    kebele,
++    description,
++    attachmentId: attachmentOverride ? attachmentOverride.attachmentId : attachmentId,
++    attachmentFileName: attachmentOverride ? attachmentOverride.fileName : (uploadedFile?.name ?? attachmentFileName),
++    scanStatus: attachmentOverride ? attachmentOverride.scanStatus : scanStatus,
++  });
++
++  const handleSaveDraft = async () => {
++    setDraftSaveState("saving");
++    try {
++      await saveDraft(clientUuid, currentDraftPayload(), 2);
++      draftEnsuredRef.current = true;
++      setDraftSaveState("saved");
++    } catch (saveError) {
++      setDraftSaveState("error");
++      logger.error("Failed to save draft:", saveError);
++    }
++  };
++
+   const handleNext = () => {
+     const missing: string[] = [];
+     if (!serviceCategory) missing.push("Service Category");
+@@ -185,24 +283,132 @@ export function GrievanceDetailsCard({
+       setError(t("missingFields", { count: missing.length, fields: missing.join(", ") }));
+       return;
+     }
++    // Matches oan_grievance_service/services/identity.py's
++    // MIN_DESCRIPTION_LENGTH — the backend will reject anything shorter
++    // once grievance.submit is actually wired up; catching it here first
++    // means the user gets a clear reason now rather than a mystery
++    // rejection later.
++    const MIN_DESCRIPTION_LENGTH = 20;
++    if (description.trim().length < MIN_DESCRIPTION_LENGTH) {
++      setError(t("descriptionTooShort", { min: MIN_DESCRIPTION_LENGTH, count: description.trim().length }));
++      return;
++    }
++    if (scanStatus === SCAN_STATUS.INFECTED) {
++      setError("Remove the attachment that failed the malware scan before continuing.");
++      return;
++    }
+     setError(null);
+     onNext();
+   };
+ 
+-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+-    if (e.target.files && e.target.files.length > 0) {
+-      setUploadedFile(e.target.files[0]!);
++  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
++    const file = e.target.files?.[0];
++    if (!file) return;
++
++    setUploadedFile(file);
++    setAttachmentId(null);
++    setScanStatus(null);
++    setAttachmentFileName(file.name);
++    setUploadState("uploading");
++    setError(null);
++
++    try {
++      if (!draftEnsuredRef.current) {
++        await saveDraft(clientUuid, currentDraftPayload(), 2);
++        draftEnsuredRef.current = true;
++      }
++
++      const result = await uploadAttachment({ file, clientUuid });
++      setAttachmentId(result.attachment);
++      setScanStatus(result.scan_status);
++      setUploadState("idle");
++
++      // Persist the attachment's identity onto the draft right away, not
++      // only when the user separately clicks Save Draft — otherwise
++      // reloading right after an upload (the common case) would resume the
++      // form fields but "forget" the file was ever attached.
++      draftEnsuredRef.current = true;
++      saveDraft(
++        clientUuid,
++        currentDraftPayload({ attachmentId: result.attachment, fileName: file.name, scanStatus: result.scan_status }),
++        2
++      ).catch((saveError) => {
++        logger.error("Failed to persist the attachment onto the draft:", saveError);
++      });
++    } catch (uploadError) {
++      setUploadState("error");
++      setUploadedFile(null);
++      setAttachmentFileName(null);
++      if (fileInputRef.current) fileInputRef.current.value = "";
++      setError(
++        uploadError instanceof Error
++          ? uploadError.message
++          : "Could not upload the file. Please try again."
++      );
++      // The draft may already record a previous successful attachment (or
++      // the empty-payload ensure-save above may have just run) — either
++      // way, local state just went back to "no attachment," so the draft
++      // needs to say the same thing, not keep pointing at something the UI
++      // no longer shows.
++      saveDraft(clientUuid, currentDraftPayload({ attachmentId: null, fileName: null, scanStatus: null }), 2).catch(
++        (saveError) => {
++          logger.error("Failed to clear the failed-upload attachment from the draft:", saveError);
++        }
++      );
+     }
+   };
+ 
+   const handleRemoveFile = (e: React.MouseEvent) => {
+     e.stopPropagation();
++    const hadAttachment = attachmentId !== null;
+     setUploadedFile(null);
++    setAttachmentId(null);
++    setScanStatus(null);
++    setAttachmentFileName(null);
++    setUploadState("idle");
+     if (fileInputRef.current) {
+       fileInputRef.current.value = "";
+     }
++    if (!hadAttachment) return;
++
++    // NOT calling deleteAttachment here: every attachment this wizard
++    // uploads is draft-stage (has a client_uuid, no grievance yet — final
++    // submission isn't wired to the real API at all today), and
++    // attachment.delete()'s backend implementation only ever checks
++    // doc.grievance, never doc.draft — it 404s "No such grievance" on a
++    // draft-stage attachment unconditionally. That's not a transient
++    // failure worth a best-effort try; it's a backend gap (out of scope
++    // here, not something to fix from the frontend) that would fire on
++    // literally every removal. The file itself is orphaned server-side
++    // until the draft expires and gets purged — acceptable for now, same
++    // as any other abandoned draft.
++    //
++    // What we DO still need: clear the draft's own record of this
++    // attachment, so a later resume doesn't seed attachmentId/scanStatus/
++    // attachmentFileName from something the user already removed. Unlike
++    // the auto-save-after-upload case, a failure here is surfaced, not just
++    // logged: this is the path that runs right after removing a file that
++    // may have failed its malware scan, so silently letting that removal
++    // not stick server-side is the one failure mode here worth interrupting
++    // the user over, not just console noise.
++    saveDraft(clientUuid, currentDraftPayload({ attachmentId: null, fileName: null, scanStatus: null }), 2).catch(
++      (saveError) => {
++        logger.error("Failed to clear the removed attachment from the draft:", saveError);
++        setError(
++          "The file was removed here, but we couldn't confirm that on the server. If you reload before saving again, it may reappear."
++        );
++      }
++    );
+   };
+ 
++  // `attachmentFileName` (page.tsx's lifted state) is kept in sync with
++  // `uploadedFile` by this component at every point that changes either —
++  // pick, upload, remove — so it alone is what the "already uploaded" card
++  // needs, whether the name came from a just-picked file or a resumed
++  // draft with no local blob to read one off.
++  const displayFileName = attachmentFileName;
++  const hasLocalPreview = uploadedFile !== null;
++
+   return (
+     <>
+       <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ">
+@@ -408,7 +614,7 @@ export function GrievanceDetailsCard({
+             <label className="block text-sm font-semibold text-gray-800 mb-2">
+               Supporting Documents / Evidence
+             </label>
+-            {!uploadedFile && (
++            {!displayFileName && (
+               <div
+                 onClick={() => fileInputRef.current?.click()}
+                 className="w-full bg-[#F9FAFB] border-2 border-dashed border-gray-300 rounded-xl p-8 flex flex-col items-center justify-center text-center hover:bg-[#f0fcf3] transition-colors cursor-pointer"
+@@ -437,19 +643,39 @@ export function GrievanceDetailsCard({
+             />
+ 
+             {/* Uploaded File */}
+-            {uploadedFile && (
++            {displayFileName && (
+               <div className="flex items-center justify-between bg-[#F0FDF4] hover:bg-[#e5fbeb] border border-green-300 p-4 rounded-xl mt-4">
+                 <div className="flex items-center gap-4">
+                   <div className="w-12 h-12 bg-[#D1FAE5] rounded-xl flex items-center justify-center">
+-                    <IdCard className="w-6 h-6 text-[#16A34A]" />
++                    {uploadState === "uploading" ? (
++                      <Loader2 className="w-6 h-6 text-[#16A34A] animate-spin" />
++                    ) : (
++                      <IdCard className="w-6 h-6 text-[#16A34A]" />
++                    )}
+                   </div>
+                   <div>
+                     <p className="text-[15px] font-bold text-gray-900 leading-snug">
+-                      {uploadedFile.name}
++                      {displayFileName}
+                     </p>
+-                    <div className="flex items-center gap-1.5 mt-0.5 text-[#16A34A] text-[13px] font-medium">
+-                      <div className="w-2 h-2 rounded-full bg-[#16A34A]"></div>
+-                      Uploaded · pending registry verification
++                    <div className="flex items-center gap-1.5 mt-0.5 text-[13px] font-medium">
++                      {uploadState === "uploading" ? (
++                        <span className="text-gray-500">Uploading…</span>
++                      ) : scanStatus === SCAN_STATUS.CLEAN ? (
++                        <>
++                          <div className="w-2 h-2 rounded-full bg-[#16A34A]"></div>
++                          <span className="text-[#16A34A]">Uploaded · scan clean</span>
++                        </>
++                      ) : scanStatus === SCAN_STATUS.INFECTED ? (
++                        <>
++                          <AlertTriangle className="w-3.5 h-3.5 text-red-600" />
++                          <span className="text-red-600">Failed malware scan · not usable as evidence</span>
++                        </>
++                      ) : (
++                        <>
++                          <div className="w-2 h-2 rounded-full bg-amber-500"></div>
++                          <span className="text-amber-600">Uploaded · pending scan</span>
++                        </>
++                      )}
+                     </div>
+                   </div>
+                 </div>
+@@ -459,13 +685,17 @@ export function GrievanceDetailsCard({
+                       e.stopPropagation();
+                       setIsPreviewOpen(true);
+                     }}
+-                    className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
++                    disabled={uploadState === "uploading" || !hasLocalPreview}
++                    title={!hasLocalPreview ? "Preview isn't available after a reload — only for a file you just picked" : undefined}
++                    className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                   >
+                     <Eye className="w-5 h-5 text-blue-500" />
+                   </button>
+                   <button
+                     onClick={handleRemoveFile}
+-                    className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors"
++                    disabled={uploadState === "uploading"}
++                    title={uploadState === "uploading" ? "Wait for the upload to finish before removing it" : undefined}
++                    className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                   >
+                     <Trash2 className="w-5 h-5 text-red-500" />
+                   </button>
+@@ -491,13 +721,22 @@ export function GrievanceDetailsCard({
+               <span>All fields marked <span className="text-red-500">*</span> are required</span>
+             </div>
+             <div className="flex items-center gap-3">
+-              <button className="flex items-center gap-2 px-5 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200">
+-                <Save className="w-4 h-4 text-[#0b8535]" />
+-                Save Draft
++              <button
++                onClick={handleSaveDraft}
++                disabled={draftSaveState === "saving"}
++                className="flex items-center gap-2 px-5 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
++              >
++                {draftSaveState === "saving" ? (
++                  <Loader2 className="w-4 h-4 text-[#0b8535] animate-spin" />
++                ) : (
++                  <Save className="w-4 h-4 text-[#0b8535]" />
++                )}
++                {draftSaveState === "saved" ? "Saved" : draftSaveState === "error" ? "Retry Save" : "Save Draft"}
+               </button>
+               <button
+                 onClick={handleNext}
+-                className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50"
++                disabled={uploadState === "uploading" || scanStatus === SCAN_STATUS.INFECTED}
++                className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50 disabled:opacity-50 disabled:cursor-not-allowed"
+               >
+                 Save & Continue
+                 <ArrowRight className="w-4 h-4" />
+diff --git a/src/features/submit-grievance/components/ReviewAndSubmitCard.tsx b/src/features/submit-grievance/components/ReviewAndSubmitCard.tsx
+index 2236ddd..61f7684 100644
+--- a/src/features/submit-grievance/components/ReviewAndSubmitCard.tsx
++++ b/src/features/submit-grievance/components/ReviewAndSubmitCard.tsx
+@@ -24,6 +24,8 @@ interface ReviewAndSubmitCardProps {
+   kebele?: string;
+   description: string;
+   uploadedFile: File | null;
++  /** A resumed draft's attachment has no local `File` blob to read a name off — see page.tsx's lifted attachment state. */
++  attachmentFileName?: string | null;
+ }
+ 
+ function labelFor(options: { value: string; label: string }[], value: string): string {
+@@ -48,8 +50,10 @@ export function ReviewAndSubmitCard({
+   kebele,
+   description,
+   uploadedFile,
++  attachmentFileName,
+ }: ReviewAndSubmitCardProps) {
+   const [consentChecked, setConsentChecked] = useState(false);
++  const displayFileName = uploadedFile?.name ?? attachmentFileName;
+ 
+   const submitterTypes = useAppSelector(selectSubmitterTypeOptions);
+   const submissionChannels = useAppSelector(selectSubmissionChannelOptions);
+@@ -142,9 +146,9 @@ export function ReviewAndSubmitCard({
+               </div>
+               <div className="md:col-span-2">
+                 <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+-                  Attachments {uploadedFile ? "(1)" : "(0)"}
++                  Attachments {displayFileName ? "(1)" : "(0)"}
+                 </p>
+-                <p className="text-[15px] font-semibold text-gray-900">{uploadedFile ? uploadedFile.name : "No file attached"}</p>
++                <p className="text-[15px] font-semibold text-gray-900">{displayFileName ?? "No file attached"}</p>
+               </div>
+             </div>
+           </div>
+diff --git a/src/features/submit-grievance/components/SubmitterIdentityCard.tsx b/src/features/submit-grievance/components/SubmitterIdentityCard.tsx
+index e4e75e1..6bc5013 100644
+--- a/src/features/submit-grievance/components/SubmitterIdentityCard.tsx
++++ b/src/features/submit-grievance/components/SubmitterIdentityCard.tsx
+@@ -2,7 +2,7 @@
+ 
+ import { useEffect, useState } from "react";
+ import { useTranslations } from "next-intl";
+-import { FileEdit, Info, Save, ArrowRight } from "lucide-react";
++import { FileEdit, Info, ArrowRight } from "lucide-react";
+ import { ErrorAlert } from "@/components/ui/ErrorAlert";
+ import { useAppDispatch, useAppSelector } from "@/store/hooks";
+ import { fetchSubmitterOptionsThunk, selectSubmitterTypeOptions, selectSubmissionChannelOptions } from "@/features/metadata";
+@@ -12,7 +12,7 @@ import { CooperativeFPOForm } from "@/components/submitter-identity/SI-Cooperati
+ import { NGOForm } from "@/components/submitter-identity/SI-NGOForm";
+ import { WoredaKebeleForm } from "@/components/submitter-identity/SI-WoredaKebeleForm";
+ import { DevelopmentAgentForm } from "@/components/submitter-identity/SI-DevelopmentAgentForm";
+-import { getMissingRequiredFields } from "@/components/submitter-identity/fields";
++import { getMissingRequiredFields, getFieldFormatErrors } from "@/components/submitter-identity/fields";
+ 
+ interface SubmitterIdentityCardProps {
+   onNext?: () => void;
+@@ -57,6 +57,11 @@ export function SubmitterIdentityCard({
+       setError(t("missingFields", { count: missing.length, fields: missing.join(", ") }));
+       return;
+     }
++    const invalid = getFieldFormatErrors(submitterType, identityValues);
++    if (invalid.length > 0) {
++      setError(t("invalidFields", { count: invalid.length, fields: invalid.join(", ") }));
++      return;
++    }
+     setError(null);
+     onNext?.();
+   };
+@@ -132,10 +137,6 @@ export function SubmitterIdentityCard({
+             <span>All fields marked <span className="text-red-500">*</span> are required</span>
+           </div>
+           <div className="flex items-center gap-3">
+-            <button className="flex items-center gap-2 px-5 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200">
+-              <Save className="w-4 h-4 text-[#0b8535]" />
+-              Save Draft
+-            </button>
+             <button
+               onClick={handleNext}
+               className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50"
+diff --git a/src/features/submit-grievance/page.tsx b/src/features/submit-grievance/page.tsx
+index 8c6ff5f..f6b015a 100644
+--- a/src/features/submit-grievance/page.tsx
++++ b/src/features/submit-grievance/page.tsx
+@@ -1,10 +1,14 @@
+ "use client";
+ 
+-import { useMemo, useState } from "react";
+-import { ArrowLeft } from "lucide-react";
++import { useEffect, useMemo, useState } from "react";
++import { ArrowLeft, X } from "lucide-react";
+ import { selectUser } from "@/features/auth/store/authSlice";
+ import { normalizeSubmitterType } from "@/features/metadata";
+ import { loadSubmitterProfile } from "@/lib/submitterProfile";
++import { loadDraft } from "@/lib/drafts";
++import { SCAN_STATUS, type ScanStatus } from "@/lib/attachments";
++import { ApiError } from "@/lib/api/fetchApi";
++import { logger } from "@/lib/logger";
+ import { useAppSelector } from "@/store/hooks";
+ import { Stepper } from "./components/Stepper";
+ import { SubmitterIdentityCard } from "./components/SubmitterIdentityCard";
+@@ -54,6 +58,15 @@ export default function SubmitGrievancePage() {
+   const [currentStep, setCurrentStep] = useState(1);
+   const [isSubmitted, setIsSubmitted] = useState(false);
+ 
++  // Identifies this wizard session's Grievance Draft on the backend — needed
++  // before any attachment can be uploaded, since `submit_document` requires
++  // the draft to already exist for whichever `client_uuid` it's given.
++  // Starts as a fresh id for a brand-new wizard; the effect below swaps it
++  // for a resumed draft's real `client_uuid` if one comes back, so later
++  // saves/uploads keep landing on the SAME draft rather than orphaning it.
++  const [clientUuid, setClientUuid] = useState(() => crypto.randomUUID());
++  const [resumedDraft, setResumedDraft] = useState(false);
++
+   // Step 1 — Submitter Identity
+   const [submitterType, setSubmitterType] = useState(() => {
+     const normalized = user?.type ? normalizeSubmitterType(user.type) : "";
+@@ -94,6 +107,71 @@ export default function SubmitGrievancePage() {
+   const [kebele, setKebele] = useState("");
+   const [description, setDescription] = useState("");
+   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
++  // The attachment's backend identity — lifted up here (not kept local to
++  // GrievanceDetailsCard) for two reasons: page.tsx conditionally unmounts
++  // that component on every Step 1<->2 navigation (`{currentStep === 2 &&
++  // <GrievanceDetailsCard .../>}`), which would otherwise reset this on
++  // every Back/Next; and Step 3's review card needs to know about it too,
++  // including for a resumed draft's attachment, which has no local `File`
++  // blob to read a name off.
++  const [attachmentId, setAttachmentId] = useState<string | null>(null);
++  const [scanStatus, setScanStatus] = useState<ScanStatus | null>(null);
++  const [attachmentFileName, setAttachmentFileName] = useState<string | null>(null);
++
++  // Guards every draft-dependent action (uploading, saving) until the
++  // initial resume check below has settled. Without this, a fast typist on
++  // a slow connection (the app's explicit target) could pick a file before
++  // `loadDraft()` resolves — that upload would close over the original
++  // throwaway `clientUuid`, then get orphaned the moment the resumed
++  // draft's real one swaps in underneath it.
++  const [draftCheckDone, setDraftCheckDone] = useState(false);
++
++  // Resume the caller's saved draft, if one exists, once on mount. Only
++  // `payload` (Step 2's fields, plus whichever attachment was last
++  // uploaded) round-trips through the draft today — Step 1 stays prefilled
++  // from the live user profile above, same as always. A 404 here just
++  // means there's no draft yet, the ordinary case for anyone starting
++  // fresh; only unexpected failures are logged.
++  useEffect(() => {
++    let cancelled = false;
++    loadDraft()
++      .then((draft) => {
++        if (cancelled) return;
++        setClientUuid(draft.client_uuid);
++        const payload = draft.payload ?? {};
++        if (typeof payload.serviceCategory === "string") setServiceCategory(payload.serviceCategory);
++        if (typeof payload.grievanceType === "string") setGrievanceType(payload.grievanceType);
++        if (typeof payload.region === "string") setRegion(payload.region);
++        if (typeof payload.zone === "string") setZone(payload.zone);
++        if (typeof payload.woreda === "string") setWoreda(payload.woreda);
++        if (typeof payload.kebele === "string") setKebele(payload.kebele);
++        if (typeof payload.description === "string") setDescription(payload.description);
++        const validScanStatuses: string[] = Object.values(SCAN_STATUS);
++        if (
++          typeof payload.attachmentId === "string" &&
++          typeof payload.attachmentFileName === "string" &&
++          typeof payload.scanStatus === "string" &&
++          validScanStatuses.includes(payload.scanStatus)
++        ) {
++          setAttachmentId(payload.attachmentId);
++          setAttachmentFileName(payload.attachmentFileName);
++          setScanStatus(payload.scanStatus as ScanStatus);
++        }
++        if (draft.step_reached >= 2) setCurrentStep(2);
++        setResumedDraft(true);
++      })
++      .catch((error) => {
++        if (cancelled) return;
++        if (error instanceof ApiError && error.status === 404) return; // no saved draft — the normal case
++        logger.error("Failed to load saved draft:", error);
++      })
++      .finally(() => {
++        if (!cancelled) setDraftCheckDone(true);
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, []);
+ 
+   const handleNext = () => {
+     setCurrentStep((prev) => Math.min(prev + 1, 3));
+@@ -123,6 +201,14 @@ export default function SubmitGrievancePage() {
+     setKebele("");
+     setDescription("");
+     setUploadedFile(null);
++    setAttachmentId(null);
++    setScanStatus(null);
++    setAttachmentFileName(null);
++    // A fresh draft for the next grievance — reusing the old clientUuid
++    // would let the new, supposedly-empty wizard resume the previous
++    // grievance's already-submitted draft.
++    setClientUuid(crypto.randomUUID());
++    setResumedDraft(false);
+     window.scrollTo({ top: 0, behavior: 'smooth' });
+   };
+ 
+@@ -134,6 +220,18 @@ export default function SubmitGrievancePage() {
+     );
+   }
+ 
++  // Held back until the resume check above settles — see `draftCheckDone`'s
++  // doc comment for the race this closes. One fast API call, so this is
++  // never more than a brief flash in practice.
++  if (!draftCheckDone) {
++    return (
++      <div className="flex flex-col gap-6 font-sans pb-2">
++        <SubmitGrievanceHeader />
++        <div className="flex items-center justify-center py-24 text-gray-400 text-sm">Loading…</div>
++      </div>
++    );
++  }
++
+   return (
+     <div className="flex flex-col gap-6 font-sans pb-2">
+       {/* Back Button */}
+@@ -156,6 +254,19 @@ export default function SubmitGrievancePage() {
+       {/* Page Header */}
+       <SubmitGrievanceHeader />
+ 
++      {resumedDraft && (
++        <div className="flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-[#0b8535]">
++          <span>Resumed your saved draft — your grievance details are filled back in.</span>
++          <button
++            onClick={() => setResumedDraft(false)}
++            aria-label="Dismiss"
++            className="shrink-0 rounded-lg p-1 hover:bg-green-100"
++          >
++            <X className="w-4 h-4" />
++          </button>
++        </div>
++      )}
++
+       {/* Stepper */}
+       <Stepper currentStep={currentStep} />
+ 
+@@ -176,6 +287,7 @@ export default function SubmitGrievancePage() {
+           <GrievanceDetailsCard
+             onNext={handleNext}
+             onBack={handleBack}
++            clientUuid={clientUuid}
+             serviceCategory={serviceCategory}
+             setServiceCategory={setServiceCategory}
+             grievanceType={grievanceType}
+@@ -192,6 +304,12 @@ export default function SubmitGrievancePage() {
+             setDescription={setDescription}
+             uploadedFile={uploadedFile}
+             setUploadedFile={setUploadedFile}
++            attachmentId={attachmentId}
++            setAttachmentId={setAttachmentId}
++            scanStatus={scanStatus}
++            setScanStatus={setScanStatus}
++            attachmentFileName={attachmentFileName}
++            setAttachmentFileName={setAttachmentFileName}
+           />
+         )}
+         {currentStep === 3 && (
+@@ -209,6 +327,7 @@ export default function SubmitGrievancePage() {
+             kebele={kebele}
+             description={description}
+             uploadedFile={uploadedFile}
++            attachmentFileName={attachmentFileName}
+           />
+         )}
+       </div>
+diff --git a/src/lib/api/fetchApi.ts b/src/lib/api/fetchApi.ts
+index 3685258..8bb1fb7 100644
+--- a/src/lib/api/fetchApi.ts
++++ b/src/lib/api/fetchApi.ts
+@@ -90,8 +90,14 @@ async function fetchWithTimeout(url: string, options: RequestInit, timeoutMs = 1
+ /**
+  * Standardized API client for all backend communication via `/api/proxy/*`.
+  * Accepts absolute proxy path (e.g. `/api/v1/submitters/options`) or relative path.
++ * `timeoutMs` overrides the default 15s — a `FormData` file upload can
++ * legitimately take longer than a JSON call on a slow connection.
+  */
+-export async function fetchApi<T = unknown>(path: string, options: RequestInit = {}): Promise<T> {
++export async function fetchApi<T = unknown>(
++  path: string,
++  options: RequestInit = {},
++  timeoutMs?: number
++): Promise<T> {
+   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+   const proxyPath = cleanPath.startsWith('api/proxy/') ? cleanPath : `api/proxy/${cleanPath}`;
+   const url = new URL(proxyPath, BASE_URL);
+@@ -104,11 +110,15 @@ export async function fetchApi<T = unknown>(path: string, options: RequestInit =
+     headers.set('Accept', 'application/json');
+   }
+ 
+-  let response = await fetchWithTimeout(url.toString(), {
+-    ...options,
+-    credentials: 'include',
+-    headers,
+-  });
++  let response = await fetchWithTimeout(
++    url.toString(),
++    {
++      ...options,
++      credentials: 'include',
++      headers,
++    },
++    timeoutMs
++  );
+ 
+   if (response.status === 401 && typeof window !== 'undefined') {
+     if (!activeRefresh) {
+@@ -125,11 +135,15 @@ export async function fetchApi<T = unknown>(path: string, options: RequestInit =
+     }
+     const success = await activeRefresh;
+     if (success) {
+-      response = await fetchWithTimeout(url.toString(), {
+-        ...options,
+-        credentials: 'include',
+-        headers,
+-      });
++      response = await fetchWithTimeout(
++        url.toString(),
++        {
++          ...options,
++          credentials: 'include',
++          headers,
++        },
++        timeoutMs
++      );
+     }
+   }
+ 
+diff --git a/src/lib/attachments.ts b/src/lib/attachments.ts
+new file mode 100644
+index 0000000..f68bf11
+--- /dev/null
++++ b/src/lib/attachments.ts
+@@ -0,0 +1,153 @@
++import { fetchApi } from '@/lib/api/fetchApi';
++import { ApiError } from '@/lib/api/fetchApi';
++
++// Client for oan_grievance_service's attachment REST routes — supporting-
++// document upload, listing, download, and deletion for a grievance or an
++// open draft. See the backend module's own docstring for the security model
++// (type sniffed from bytes, EXIF stripped, withheld until scanned clean);
++// this module only carries requests to it, it doesn't re-implement any of
++// that.
++
++// fetchApi's 15s default is sized for JSON calls. A multipart file upload
++// (up to the backend's documented 10MB limit) can legitimately take longer
++// than that on a slow connection — this app targets Ethiopia OpenAgriNet,
++// not a fast/reliable link — so uploads get a longer allowance instead of
++// aborting a request the backend would otherwise have accepted.
++const UPLOAD_TIMEOUT_MS = 60_000;
++
++/**
++ * Mirrors the backend's Grievance Attachment `scan_status` field exactly
++ * (SCAN_PENDING/SCAN_CLEAN in grievance_attachment.py) — a shared constant
++ * instead of the "Clean"/"Infected" literals this codebase used to repeat
++ * across three files, so a future casing change on the backend is a type
++ * error here instead of silently disabling every scan-status check that
++ * compared against the old spelling.
++ */
++export const SCAN_STATUS = {
++  PENDING: 'Pending',
++  CLEAN: 'Clean',
++  INFECTED: 'Infected',
++} as const;
++
++export type ScanStatus = (typeof SCAN_STATUS)[keyof typeof SCAN_STATUS];
++
++export interface AttachmentRow {
++  name: string;
++  file_name: string;
++  mime_type: string;
++  size_bytes: number;
++  document_type: string | null;
++  response: string | null;
++  scan_status: ScanStatus;
++  scanned_at: string | null;
++  uploaded_by_user: string | null;
++  uploaded_by_submitter: string | null;
++  creation: string;
++  /** True once `scan_status` is Clean — the only state `download` will actually serve. */
++  servable: boolean;
++}
++
++export interface UploadAttachmentResult {
++  attachment: string;
++  file_name: string;
++  mime_type: string;
++  size_bytes: number;
++  checksum_sha256: string;
++  /** Always Pending fresh off upload — no `file_url` comes back until a scanner clears it (see `download`). */
++  scan_status: ScanStatus;
++}
++
++export interface AttachmentDownloadInfo {
++  file_name: string;
++  file_url: string;
++  mime_type: string;
++  size_bytes: number;
++  checksum_sha256: string;
++}
++
++/**
++ * Either `grievance` or `clientUuid` is required. `grievance` uploads
++ * directly to a filed case (POST /api/v1/grievances/<grievance>/attachments);
++ * `clientUuid` uploads to an open draft before the case exists
++ * (POST /api/v1/drafts/attachments) — see `submit_document` on the backend
++ * for why the draft path stays open to a guest and the grievance path
++ * doesn't.
++ */
++export async function uploadAttachment(params: {
++  file: File;
++  grievance?: string;
++  clientUuid?: string;
++  documentType?: string;
++  response?: string;
++}): Promise<UploadAttachmentResult> {
++  const form = new FormData();
++  form.append('file', params.file);
++  if (params.documentType) form.append('document_type', params.documentType);
++  if (params.response) form.append('response', params.response);
++
++  if (params.grievance) {
++    return fetchApi<UploadAttachmentResult>(
++      `api/v1/grievances/${params.grievance}/attachments`,
++      { method: 'POST', body: form },
++      UPLOAD_TIMEOUT_MS
++    );
++  }
++  if (!params.clientUuid) {
++    throw new Error('uploadAttachment requires either a grievance or a clientUuid.');
++  }
++  form.append('client_uuid', params.clientUuid);
++  return fetchApi<UploadAttachmentResult>(
++    'api/v1/drafts/attachments',
++    { method: 'POST', body: form },
++    UPLOAD_TIMEOUT_MS
++  );
++}
++
++/** GET /api/v1/grievances/<grievance>/attachments — every attachment on a case, including pending/infected ones. */
++export async function getAttachments(grievance: string): Promise<AttachmentRow[]> {
++  return fetchApi<AttachmentRow[]>(`api/v1/grievances/${grievance}/attachments`, { method: 'GET' });
++}
++
++/** GET /api/v1/attachments/<attachment>/download — only succeeds once the attachment has scanned Clean. */
++export async function getAttachmentDownloadInfo(attachment: string): Promise<AttachmentDownloadInfo> {
++  return fetchApi<AttachmentDownloadInfo>(`api/v1/attachments/${attachment}/download`, { method: 'GET' });
++}
++
++/** DELETE /api/v1/attachments/<attachment> — only while the case is still open. */
++export async function deleteAttachment(attachment: string): Promise<void> {
++  await fetchApi(`api/v1/attachments/${attachment}`, { method: 'DELETE' });
++}
++
++/**
++ * Fetches an attachment's bytes through the auth proxy and returns an object
++ * URL. The caller owns it and must `URL.revokeObjectURL` it once done — same
++ * lifecycle as the existing local image-preview URLs in `GrievanceDetailsCard`.
++ *
++ * KNOWN GAP (verified live, not yet fixed): this currently 401s. `file_url`
++ * points at Frappe's `/private/files/*`, which `frappe/app.py` routes to
++ * `download_private_file` *before* the request ever reaches `frappe.api.handle`
++ * — the JWT middleware `oan_auth_service` registers only validates requests
++ * whose path matches a registered namespace prefix (see `register_namespace`
++ * in that app's `api/middleware.py`), and `/private/files` isn't one. Frappe
++ * falls back to its own cookie-session auth for that path, which this app
++ * never establishes (it's JWT-only, no `sid` cookie). The metadata calls
++ * above (`getAttachments`, `getAttachmentDownloadInfo`) go through the REST
++ * router instead, so they work fine — only the raw bytes are blocked. Fixing
++ * this needs a backend change (e.g. a whitelisted streaming endpoint that
++ * serves the bytes through the already-protected router) — out of scope for
++ * this PR.
++ *
++ * Re-checked after pulling oan_grievance_service 611aee2→185a508 (2026-09-19):
++ * still open. That pull's `has_permission` hook on Grievance Attachment closes
++ * a different bug (an unscanned/infected file being servable to anyone with a
++ * valid Frappe session) — it doesn't register `/private/files` under the JWT
++ * middleware, so this app still can't authenticate against it at all.
++ */
++export async function fetchAttachmentBlobUrl(fileUrl: string): Promise<string> {
++  const response = await fetch(`/api/proxy${fileUrl}`);
++  if (!response.ok) {
++    throw new ApiError('Failed to download the file.', null, response.status);
++  }
++  const blob = await response.blob();
++  return URL.createObjectURL(blob);
++}
+diff --git a/src/lib/drafts.ts b/src/lib/drafts.ts
+new file mode 100644
+index 0000000..3bae8d8
+--- /dev/null
++++ b/src/lib/drafts.ts
+@@ -0,0 +1,66 @@
++import { fetchApi } from '@/lib/api/fetchApi';
++
++// oan_grievance_service's Grievance Draft: working state for a
++// still-in-progress submission, keyed by a client-generated UUID. Uploading
++// an attachment before the case exists (`uploadAttachment` in attachments.ts
++// with a `clientUuid`) requires this draft to already exist server-side —
++// see `submit_document`'s docstring on the backend.
++
++export interface DraftSaveResult {
++  client_uuid: string;
++  step_reached: number;
++  expires_on: string;
++  attachment_count: number;
++  owner_user: string | null;
++}
++
++export interface DraftAttachment {
++  name: string;
++  file_name: string;
++  file_url: string;
++  file_size: number;
++  is_private: number;
++}
++
++export interface DraftState {
++  name: string;
++  client_uuid: string;
++  payload: Record<string, unknown>;
++  step_reached: number;
++  contact_mobile: string | null;
++  expires_on: string;
++  submitted_as: string | null;
++  attachments: DraftAttachment[];
++  attachment_count: number;
++}
++
++/** POST /api/v1/drafts — create or overwrite the draft for `clientUuid`. Authenticated only. */
++export async function saveDraft(
++  clientUuid: string,
++  payload: Record<string, unknown>,
++  stepReached: number
++): Promise<DraftSaveResult> {
++  return fetchApi<DraftSaveResult>('api/v1/drafts', {
++    method: 'POST',
++    body: JSON.stringify({ client_uuid: clientUuid, payload, step_reached: stepReached }),
++  });
++}
++
++/**
++ * GET /api/v1/drafts — the authenticated caller's latest unsubmitted draft,
++ * if any, looked up by session owner (no client_uuid needed). Not called
++ * anywhere in the UI yet — resuming an in-progress wizard across a page
++ * reload is a separate feature this PR doesn't wire up, but the client is
++ * available for whoever builds that next.
++ */
++export async function loadDraft(): Promise<DraftState> {
++  return fetchApi<DraftState>('api/v1/drafts', { method: 'GET' });
++}
++
++/**
++ * DELETE /api/v1/drafts?client_uuid=... — discard a draft the submitter
++ * abandoned. Not called anywhere in the UI yet, same as `loadDraft`.
++ */
++export async function discardDraft(clientUuid: string): Promise<void> {
++  await fetchApi(`api/v1/drafts?client_uuid=${encodeURIComponent(clientUuid)}`, { method: 'DELETE' });
++}
+diff --git a/src/lib/oanAuthBackend.ts b/src/lib/oanAuthBackend.ts
+index 0c8ac4b..fdf6945 100644
+--- a/src/lib/oanAuthBackend.ts
++++ b/src/lib/oanAuthBackend.ts
+@@ -1,6 +1,6 @@
+ import { env } from '@/lib/env';
+ 
+-// Thin, server-only client for oan_auth_service's whitelisted auth methods.
++// Thin, server-only client for oan_auth_service's REST auth endpoints.
+ // Every `/api/auth/*` route calls through here rather than hitting `fetch`
+ // directly, so the envelope-unwrapping and error handling can't drift between
+ // login/register/refresh/logout.
+@@ -21,8 +21,11 @@ export interface TokenPair {
+   roles: string[];
+ }
+ 
+-export async function callBackendAuth<T>(method: string, body: object, clientIp: string): Promise<T> {
+-  const response = await fetch(`${env.AUTH_API_BASE_URL}/api/method/oan_auth_service.api.v1.auth.${method}`, {
++/**
++ * `path` is the REST route under `AUTH_API_BASE_URL` (e.g. `/api/v1/auth/login`).
++ */
++export async function callBackendAuth<T>(path: string, body: object, clientIp: string): Promise<T> {
++  const response = await fetch(`${env.AUTH_API_BASE_URL}${path}`, {
+     method: 'POST',
+     headers: {
+       'Content-Type': 'application/json',
+@@ -33,7 +36,14 @@ export async function callBackendAuth<T>(method: string, body: object, clientIp:
+   });
+ 
+   const data = await response.json().catch(() => ({}));
+-  const envelope = (data?.message ?? data) as { status?: string; message?: string; data?: T } | undefined;
++  // REST responses are flat (`{status, data, message}`, `message` a string) —
++  // unlike the classic RPC shape, which nested the same fields as an object
++  // under `.message`. Only treat `.message` as the envelope when it's an
++  // object, so a flat REST response's string `message` isn't mistaken for one
++  // (see `authProfile.ts`'s `getMe` for the same distinction on `/auth/me`).
++  const envelope = (
++    data?.message && typeof data.message === 'object' ? data.message : data
++  ) as { status?: string; message?: string; data?: T } | undefined;
+ 
+   if (!response.ok || envelope?.status === 'error') {
+     throw new BackendAuthError(
+diff --git a/src/lib/sessionRefresh.ts b/src/lib/sessionRefresh.ts
+index 2fa5472..23e7e7f 100644
+--- a/src/lib/sessionRefresh.ts
++++ b/src/lib/sessionRefresh.ts
+@@ -24,7 +24,7 @@ export async function performRefresh(
+   if (!refreshToken) return null;
+ 
+   try {
+-    const pair = await callBackendAuth<TokenPair>('refresh', { refresh_token: refreshToken }, clientIp);
++    const pair = await callBackendAuth<TokenPair>('/api/v1/auth/refresh', { refresh_token: refreshToken }, clientIp);
+     return { pair, rememberMe: readRememberMe(request) };
+   } catch {
+     return null;
+diff --git a/src/lib/submitterProfile.test.ts b/src/lib/submitterProfile.test.ts
+index e7fe978..13a1bd9 100644
+--- a/src/lib/submitterProfile.test.ts
++++ b/src/lib/submitterProfile.test.ts
+@@ -22,7 +22,7 @@ describe('saveSubmitterProfile / loadSubmitterProfile', () => {
+     });
+   });
+ 
+-  it('never persists national-ID field variants, whichever one is present', () => {
++  it('persists national-ID field variants along with the rest of identityValues', () => {
+     for (const idKey of ['faydaId', 'representativeFaydaId', 'officialFaydaId']) {
+       localStorage.clear();
+       saveSubmitterProfile(EMAIL, {
+@@ -30,12 +30,8 @@ describe('saveSubmitterProfile / loadSubmitterProfile', () => {
+         identityValues: { fullName: 'A Farmer', [idKey]: '1234-5678-9012' },
+       });
+ 
+-      const rawStored = localStorage.getItem(STORAGE_KEY);
+-      expect(rawStored).not.toContain('1234-5678-9012');
+-      expect(rawStored).not.toContain(idKey);
+-
+       const loaded = loadSubmitterProfile(EMAIL);
+-      expect(loaded?.identityValues[idKey]).toBeUndefined();
++      expect(loaded?.identityValues[idKey]).toBe('1234-5678-9012');
+       expect(loaded?.identityValues.fullName).toBe('A Farmer');
+     }
+   });
+diff --git a/src/lib/submitterProfile.ts b/src/lib/submitterProfile.ts
+index de8fc6e..7cfede4 100644
+--- a/src/lib/submitterProfile.ts
++++ b/src/lib/submitterProfile.ts
+@@ -1,18 +1,17 @@
+ // Bridges the submitter-identity info collected at registration into Submit
+ // Grievance's own "Submitter Identity" step, so a returning user isn't asked
+-// to retype it. This is a frontend-only stand-in: `oan_grievance_service` has
+-// no endpoint yet to persist this server-side (see the register route, which
+-// only ever forwards email/password/full_name/phone_number to the auth
+-// backend) — swap this for a real API call once one exists.
+-//
+-// Deliberately NOT a general-purpose store for `identityValues`: national ID
+-// fields (Fayda ID and its per-type variants) are stripped before anything
+-// touches localStorage, never round-tripped, and never written in the first
+-// place — see `stripSensitiveFields`. Everything that IS stored expires on
+-// its own (`PROFILE_TTL_MS`) so it doesn't outlive every exit path that isn't
+-// an explicit logout (closing the tab, a cookie expiring, registering and
+-// never signing in) — `clearSubmitterProfile` on logout is defence in depth,
+-// not the only thing standing between this and indefinite retention.
++// to retype it — including the national-ID field (Fayda ID or its per-type
++// variant), by explicit product decision: the whole point of asking for it
++// at registration is that it carries over. This is a frontend-only stand-in:
++// `oan_grievance_service` has no endpoint yet to persist this server-side
++// (see the register route, which only ever forwards
++// email/password/full_name/phone_number to the auth backend) — swap this for
++// a real API call once one exists, at which point this becomes a much
++// smaller cache in front of that instead of the only copy. Expires on its
++// own (`PROFILE_TTL_MS`) so it doesn't outlive every exit path that isn't an
++// explicit logout (closing the tab, a cookie expiring, registering and never
++// signing in) — `clearSubmitterProfile` on logout is defence in depth, not
++// the only thing standing between this and indefinite retention.
+ 
+ import { z } from 'zod';
+ 
+@@ -23,18 +22,6 @@ const STORAGE_KEY_PREFIX = 'oan_submitter_profile:';
+ // device isn't carrying someone's data around for weeks.
+ const PROFILE_TTL_MS = 24 * 60 * 60 * 1000;
+ 
+-/**
+- * Keys that must never reach localStorage, whatever submitter type they came
+- * from — every national-ID-variant field across the SI-*Form components.
+- * Listed explicitly (not inferred) so a future SI-*Form adding another ID
+- * field is invisible to this list, not silently trusted by it.
+- */
+-const SENSITIVE_FIELD_KEYS = ['faydaId', 'representativeFaydaId', 'officialFaydaId'];
+-
+-function stripSensitiveFields(identityValues: Record<string, string>): Record<string, string> {
+-  return Object.fromEntries(Object.entries(identityValues).filter(([key]) => !SENSITIVE_FIELD_KEYS.includes(key)));
+-}
+-
+ const storedProfileSchema = z.object({
+   submitterType: z.string(),
+   identityValues: z.record(z.string(), z.string()),
+@@ -52,17 +39,14 @@ function storageKey(email: string): string {
+ 
+ /**
+  * Best-effort: a private window or blocked storage just means no prefill
+- * later, not a hard failure. `identityValues` is expected to still include
+- * whatever sensitive fields the caller collected — stripping happens here,
+- * once, so every caller gets the same guarantee regardless of whether it
+- * remembered to filter first.
++ * later, not a hard failure.
+  */
+ export function saveSubmitterProfile(email: string, profile: SubmitterProfile): void {
+   if (typeof window === 'undefined') return;
+   try {
+     const toStore: z.infer<typeof storedProfileSchema> = {
+       submitterType: profile.submitterType,
+-      identityValues: stripSensitiveFields(profile.identityValues),
++      identityValues: profile.identityValues,
+       savedAt: Date.now(),
+     };
+     localStorage.setItem(storageKey(email), JSON.stringify(toStore));
+diff --git a/src/proxy.ts b/src/proxy.ts
+index 5ee605a..e61f9eb 100644
+--- a/src/proxy.ts
++++ b/src/proxy.ts
+@@ -31,7 +31,11 @@ function buildCsp(nonce: string): string {
+     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
+     `style-src 'self' 'unsafe-inline'`,
+     // i.pravatar.cc: the placeholder submitter avatar in SubmitterDetails.tsx.
+-    `img-src 'self' data: https://i.pravatar.cc`,
++    // blob: the client-side preview of a just-picked file in
++    // GrievanceDetailsCard (URL.createObjectURL on the local File, before
++    // it's ever uploaded) — without it the browser blocks its own object
++    // URL and the preview modal shows nothing.
++    `img-src 'self' data: blob: https://i.pravatar.cc`,
+     `font-src 'self'`,
+     `connect-src 'self'`,
+     `object-src 'none'`,
