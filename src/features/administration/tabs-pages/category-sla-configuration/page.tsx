@@ -7,7 +7,6 @@ import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
 import { useGrievanceOptions } from '@/features/metadata';
 import {
     createGrievanceType,
-    createServiceCategory,
     deactivateGrievanceType,
     deactivateServiceCategory,
     fetchGrievanceTypes,
@@ -16,7 +15,6 @@ import {
     updateServiceCategory,
 } from './api/taxonomyApi';
 import { fetchSlaConfigurations, updateSlaConfiguration } from './api/slaSettingsApi';
-import { AddCategoryModal } from './components/AddCategoryModal';
 import { GlobalSlaPolicyCard } from './components/GlobalSlaPolicyCard';
 import { SlaCategoryCard } from './components/SlaCategoryCard';
 import { slaBarPercent, slaBarReferenceDays } from './components/slaBar';
@@ -60,7 +58,6 @@ export default function CategorySlaConfigurationPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
-    const [isAdding, setIsAdding] = useState(false);
     const [notice, setNotice] = useState<string | null>(null);
     const { data: grievanceOptions } = useGrievanceOptions();
     // The Global SLA Policy's "Max SLA Deferral (days)": each category bar shows its SLA against it.
@@ -182,18 +179,9 @@ export default function CategorySlaConfigurationPage() {
                     <div>
                         <h2 className="text-xl font-bold text-gray-900 mb-1">Per-Category SLA Windows</h2>
                         <p className="text-sm text-gray-500">
-                            Edit the SLA deadline and escalation behaviour for each service category.
+                            Edit the SLA deadline and escalation behaviour for each service category. New categories are created from the Departments tab.
                         </p>
                     </div>
-                    {canManage && (
-                        <button
-                            type="button"
-                            onClick={() => setIsAdding(true)}
-                            className="shrink-0 px-4 py-2.5 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors"
-                        >
-                            {t('addCategoryButton')}
-                        </button>
-                    )}
                 </div>
 
                 {isLoading ? (
@@ -225,18 +213,6 @@ export default function CategorySlaConfigurationPage() {
                 )}
 
             </div>
-
-            {canManage && isAdding && (
-                <AddCategoryModal
-                    takenCodes={categories.map((c) => c.code)}
-                    onCreate={async (payload) => {
-                        await createServiceCategory(payload);
-                        setNotice(t('categoryCreatedNotice', { name: payload.category_name }));
-                        reload();
-                    }}
-                    onClose={() => setIsAdding(false)}
-                />
-            )}
         </div>
     );
 }

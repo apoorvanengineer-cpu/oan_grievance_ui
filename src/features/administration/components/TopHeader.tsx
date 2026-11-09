@@ -10,6 +10,9 @@ export function TopHeader({ activeTab }: TopHeaderProps) {
     case 'Category & SLA Configuration':
       description = 'Manage grievance categories, SLA timelines, auto-escalation, and notification rules in one place.';
       break;
+    case 'Departments':
+      description = 'Onboard departments, create categories for them, and choose which categories each department serves.';
+      break;
     case 'Notification Config':
       description = 'Configure notification triggers, recipients, and message templates for grievance updates.';
       break;

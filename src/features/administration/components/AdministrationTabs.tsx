@@ -1,4 +1,4 @@
-import { GitBranch, Mail, FileText } from 'lucide-react';
+import { GitBranch, Mail, FileText, Building2 } from 'lucide-react';
 
 interface AdministrationTabsProps {
   activeTab: string;
@@ -7,6 +7,7 @@ interface AdministrationTabsProps {
 
 export function AdministrationTabs({ activeTab, onTabChange }: AdministrationTabsProps) {
   const tabs = [
+    { name: 'Departments', icon: Building2, active: activeTab === 'Departments' },
     { name: 'Category & SLA Configuration', icon: GitBranch, active: activeTab === 'Category & SLA Configuration' },
     { name: 'Notification Config', icon: Mail, active: activeTab === 'Notification Config' },
     { name: 'Response Templates', icon: FileText, active: activeTab === 'Response Templates' },
