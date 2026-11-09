@@ -327,6 +327,8 @@ export default function SubmitGrievancePage() {
             setDesiredOutcome={setDesiredOutcome}
             serviceProvider={serviceProvider}
             setServiceProvider={setServiceProvider}
+            isFarmer={isIndividualFarmer(user)}
+            locationLocked={isIndividualFarmer(user) && Boolean(profileArea)}
             attachments={attachments}
             setAttachments={setAttachments}
           />

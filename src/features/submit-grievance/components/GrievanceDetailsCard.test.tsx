@@ -73,7 +73,7 @@ const COMPLETE: Initial = {
 };
 
 /** Owns the wizard state the card is controlled by, the way the page does. */
-function Harness({ initial, onNext }: { initial: Initial; onNext: () => void }) {
+function Harness({ initial, onNext, isFarmer, locationLocked }: { initial: Initial; onNext: () => void; isFarmer?: boolean; locationLocked?: boolean }) {
   const [serviceCategory, setServiceCategory] = useState(initial.serviceCategory ?? '');
   const [grievanceType, setGrievanceType] = useState(initial.grievanceType ?? '');
   const [region, setRegion] = useState<AreaRef | null>(initial.region ?? null);
@@ -124,6 +124,8 @@ function Harness({ initial, onNext }: { initial: Initial; onNext: () => void }) 
       setDesiredOutcome={setDesiredOutcome}
       serviceProvider={serviceProvider}
       setServiceProvider={setServiceProvider}
+      isFarmer={isFarmer}
+      locationLocked={locationLocked}
       attachments={attachments}
       setAttachments={setAttachments}
     />
@@ -147,12 +149,12 @@ const withOther = () =>
     },
   });
 
-function renderStep(initial: Initial = {}, store = withOther()) {
+function renderStep(initial: Initial = {}, store = withOther(), farmer: { isFarmer?: boolean; locationLocked?: boolean } = {}) {
   const onNext = vi.fn();
   render(
     <Provider store={store}>
       <NextIntlClientProvider locale="en" messages={en}>
-        <Harness initial={initial} onNext={onNext} />
+        <Harness initial={initial} onNext={onNext} {...farmer} />
       </NextIntlClientProvider>
     </Provider>
   );
@@ -185,7 +187,6 @@ describe('Step 2 — inline validation', () => {
     saveAndContinue();
     expect(byId('grievance-kebele')).not.toHaveAttribute('aria-invalid');
     expect(byId('grievance-desired-outcome')).not.toHaveAttribute('aria-invalid');
-    expect(byId('grievance-service-provider')).not.toHaveAttribute('aria-invalid');
   });
 
   it('tells the person how many characters the description has, against the 20 it needs', () => {
@@ -224,6 +225,11 @@ describe('Step 2 — Save & Continue', () => {
     global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ data: { areas: [], count: 0 } }) } as Response);
   });
 
+  it('does not render the service provider field', () => {
+    renderStep(COMPLETE);
+    expect(document.getElementById('grievance-service-provider')).toBeNull();
+  });
+
   it('moves on once the required fields are valid', () => {
     const { onNext } = renderStep(COMPLETE);
 
@@ -232,7 +238,8 @@ describe('Step 2 — Save & Continue', () => {
     expect(onNext).toHaveBeenCalledTimes(1);
   });
 
-  it('lets the person search the provider directory and pick a listed provider', async () => {
+  // The service provider field is commented out for now; re-enable these with it.
+  it.skip('lets the person search the provider directory and pick a listed provider', async () => {
     searchServiceProviders.mockResolvedValue([
       { id: 'SP-00042', name: 'Basona Cooperative Union', type: 'Cooperative Union', parent: null, area: null },
     ]);
@@ -253,13 +260,35 @@ describe('Step 2 — Save & Continue', () => {
     expect(provider.value).toBe('');
   });
 
-  it('says so when the directory has no match, without blocking the optional field', async () => {
+  it.skip('says so when the directory has no match, without blocking the optional field', async () => {
     searchServiceProviders.mockResolvedValue([]);
     renderStep(COMPLETE);
 
     fireEvent.change(byId('grievance-service-provider'), { target: { value: 'Nowhere Bank' } });
 
     expect(await screen.findByText(/No matching provider/)).toBeInTheDocument();
+  });
+});
+
+describe('Step 2 — individual farmer', () => {
+  beforeEach(() => {
+    global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ data: { areas: [], count: 0 } }) } as Response);
+  });
+
+  it('files under Other and locks the category and type', async () => {
+    renderStep({ ...COMPLETE, serviceCategory: '', grievanceType: '' }, withOther(), { isFarmer: true });
+
+    await waitFor(() => expect((byId('service-category') as HTMLInputElement).value).toBe('Other'));
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Other');
+    expect(byId('service-category')).toBeDisabled();
+    expect(byId('grievance-type')).toBeDisabled();
+  });
+
+  it('shows the location fields read-only when the profile supplied an area', () => {
+    renderStep(COMPLETE, withOther(), { isFarmer: true, locationLocked: true });
+    for (const id of ['grievance-region', 'grievance-zone', 'grievance-woreda', 'grievance-kebele']) {
+      expect(byId(id)).toBeDisabled();
+    }
   });
 });
 

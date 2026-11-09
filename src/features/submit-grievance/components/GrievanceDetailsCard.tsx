@@ -30,7 +30,7 @@ import {
   type WizardAttachment,
 } from "@/lib/attachments";
 import { VoiceRecorder } from "./VoiceRecorder";
-import { ServiceProviderCombobox } from "./ServiceProviderCombobox";
+// import { ServiceProviderCombobox } from "./ServiceProviderCombobox"; // service provider field is commented out
 import type { ServiceProviderRef } from "../api/serviceProviderApi";
 import { getDescriptionError, getDetailsErrors, type DetailsField } from "../wizardSteps";
 import { randomUuid } from "@/lib/randomUuid";
@@ -79,6 +79,10 @@ interface GrievanceDetailsCardProps {
   // it survives this component unmounting on every Step 1<->2 navigation and
   // so Step 3's review card can see it too. The files upload only once the
   // grievance is filed.
+  /** An individual farmer: filed under "Other", no service provider. */
+  isFarmer?: boolean;
+  /** The farmer's profile supplied an area, so the location fields are shown read-only. */
+  locationLocked?: boolean;
   attachments: WizardAttachment[];
   setAttachments: (updater: WizardAttachment[] | ((prev: WizardAttachment[]) => WizardAttachment[])) => void;
 }
@@ -112,8 +116,8 @@ export function GrievanceDetailsCard({
   setDescription,
   desiredOutcome,
   setDesiredOutcome,
-  serviceProvider,
-  setServiceProvider,
+  isFarmer = false,
+  locationLocked = false,
   attachments,
   setAttachments,
 }: GrievanceDetailsCardProps) {
@@ -265,6 +269,13 @@ export function GrievanceDetailsCard({
   const wantsOtherFill = useRef(false);
   const otherType = otherTypes.find((o) => o.label.toLowerCase() === "other")?.value;
 
+  // A farmer's grievance is always filed under the catch-all "Other" category and type, which routes to manual triage.
+  useEffect(() => {
+    if (!isFarmer || !otherCategory || !otherType) return;
+    if (serviceCategory !== otherCategory) setServiceCategory(otherCategory);
+    if (grievanceType !== otherType) setGrievanceType(otherType);
+  }, [isFarmer, otherCategory, otherType, serviceCategory, grievanceType, setServiceCategory, setGrievanceType]);
+
   const fillOther = () => {
     if (!otherCategory || !otherType) return;
     wantsOtherFill.current = false;
@@ -358,6 +369,7 @@ export function GrievanceDetailsCard({
                 id="service-category"
                 options={dynamicServiceCategories}
                 placeholder="Select category"
+                disabled={isFarmer}
                 value={serviceCategory}
                 onChange={(cat) => {
                   setServiceCategory(cat);
@@ -381,7 +393,7 @@ export function GrievanceDetailsCard({
                 id="grievance-type"
                 options={dynamicGrievanceTypes}
                 placeholder={serviceCategory ? "Select grievance type" : t("selectCategoryFirst")}
-                disabled={!serviceCategory}
+                disabled={isFarmer || !serviceCategory}
                 value={grievanceType}
                 onChange={(type) => {
                   setGrievanceType(type);
@@ -404,6 +416,7 @@ export function GrievanceDetailsCard({
                 id="grievance-region"
                 options={areaOptions(regions.areas)}
                 placeholder={regions.isLoading ? "Loading regions..." : "Select region"}
+                disabled={locationLocked}
                 value={region?.id ?? ""}
                 onChange={(id) => {
                   setRegion(findAreaRef(regions.areas, id));
@@ -444,7 +457,7 @@ export function GrievanceDetailsCard({
                   setKebele(null);
                   fieldErrors.setError("zone", null);
                 }}
-                disabled={!region || zones.isLoading}
+                disabled={locationLocked || !region || zones.isLoading}
                 invalid={!!fieldErrors.errors.zone}
                 describedBy={fieldErrors.errors.zone ? errorIdFor("grievance-zone") : undefined}
               />
@@ -476,7 +489,7 @@ export function GrievanceDetailsCard({
                   setKebele(null);
                   fieldErrors.setError("woreda", null);
                 }}
-                disabled={!zone || woredas.isLoading}
+                disabled={locationLocked || !zone || woredas.isLoading}
                 invalid={!!fieldErrors.errors.woreda}
                 describedBy={fieldErrors.errors.woreda ? errorIdFor("grievance-woreda") : undefined}
               />
@@ -504,18 +517,19 @@ export function GrievanceDetailsCard({
                 }
                 value={kebele?.id ?? ""}
                 onChange={(id) => setKebele(findAreaRef(kebeles.areas, id))}
-                disabled={!woreda || kebeles.isLoading}
+                disabled={locationLocked || !woreda || kebeles.isLoading}
               />
             </div>
           </div>
 
-          {/* Service Provider / Branch / Office Name */}
+          {/* Service Provider / Branch / Office Name — commented out for now.
           <div>
             <label htmlFor="grievance-service-provider" className="block text-sm font-semibold text-gray-800 mb-2">
               Service Provider / Branch / Office Name
             </label>
             <ServiceProviderCombobox id="grievance-service-provider" value={serviceProvider} onChange={setServiceProvider} />
           </div>
+          */}
 
           {/* Description */}
           <div>
