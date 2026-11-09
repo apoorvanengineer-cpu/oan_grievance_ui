@@ -1,4 +1,4 @@
-import { KeyRound, Mail, Phone, MapPin, Pencil } from 'lucide-react';
+import { Building2, KeyRound, Mail, Phone, MapPin, Pencil } from 'lucide-react';
 import { DEFAULT_TAG_STYLE, STATUS_STYLES, TAG_STYLES, type Officer } from '../data/officers';
 
 interface OfficerCardProps {
@@ -61,6 +61,11 @@ export function OfficerCard({ officer, onEdit, canEdit = true }: OfficerCardProp
         <div className="flex items-center gap-2">
           <MapPin size={13} className="flex-shrink-0 text-gray-400" />
           <span>Region: {officer.region}</span>
+        </div>
+        <div className="flex items-center gap-2 min-w-0">
+          <Building2 size={13} className="flex-shrink-0 text-gray-400" />
+          {/* No department on the officer's desk means it serves every department. */}
+          <span className="truncate">Department: {officer.department === '-' ? 'All departments' : officer.department}</span>
         </div>
       </div>
 
