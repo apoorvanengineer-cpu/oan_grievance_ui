@@ -509,7 +509,40 @@
       "categoryRenamePending": "Being renamed to \"{name}\"…",
       "department": "Department",
       "departmentHint": "Optional. Opens this category's desk in an existing department; officers are added later.",
-      "departmentNone": "No department yet"
+      "departmentNone": "No department yet",
+      "sensitiveBadge": "Sensitive",
+      "allYear": "All year",
+      "ruleDays": "{days} days",
+      "urgentBadge": "Urgent",
+      "ruleAllYear": "Applies all year (no season window)",
+      "windowStart": "Season starts",
+      "windowEnd": "Season ends",
+      "windowStartMonth": "Start month",
+      "windowStartDay": "Start day",
+      "windowEndMonth": "End month",
+      "windowEndDay": "End day",
+      "windowInvalid": "Enter a day from 1 to 31 for the start and the end of the season.",
+      "ruleSlaDays": "SLA days",
+      "typeNameLabel": "Grievance type name",
+      "editTypeLabel": "Edit {name}",
+      "saveType": "Save",
+      "sensitiveLabel": "Sensitive",
+      "sensitiveHint": "Never routed to a Kebele-level officer, and the submitter gets a PIN to check the case.",
+      "urgentHandling": "Urgent handling",
+      "urgentHandlingHint": "Cases of this type are handled as urgent and marked Urgent, with their own SLA days, all year or only in a season.",
+      "seasonRulesHeading": "Seasonal rules",
+      "seasonRulesHint": "Change this category's SLA days, or handle its cases as urgent, during a season that repeats every year. A grievance type's own urgent handling wins where both apply.",
+      "noSeasonRules": "No seasonal rules. Cases always get the SLA days above.",
+      "newRule": "New rule",
+      "editRuleLabel": "Edit rule {name}",
+      "deleteRule": "Delete",
+      "deleteRuleLabel": "Delete rule {name}",
+      "deleteRuleConfirm": "Delete this rule?",
+      "ruleNameLabel": "Rule name",
+      "ruleNamePlaceholder": "e.g. Meher input season",
+      "unnamedRule": "Seasonal rule",
+      "urgentLabel": "Handle cases as urgent",
+      "saveRule": "Save rule"
     },
     "slaPolicy": {
       "loading": "Loading policy…",
@@ -533,7 +566,7 @@
       "saveButton": "Save Global Policy"
     },
     "notifications": {
-      "banner": "FSD Appendix C — Notification Matrix & Rules. Allowed variables: '{ticket_number}', '{service_category}', '{grievance_type}', '{assigned_dept}', '{status}', and more.",
+      "banner": "FSD Appendix C — Notification Matrix & Rules. The variables a template may use are listed when you edit it.",
       "total": "Total",
       "active": "Active",
       "disabled": "Disabled",
@@ -574,7 +607,14 @@
       "saveTemplate": "Save Template",
       "saving": "Saving…",
       "failedUpdateStatus": "Failed to update status",
-      "failedSaveTemplate": "Failed to save template"
+      "failedSaveTemplate": "Failed to save template",
+      "placeholderExample": "e.g. {example}",
+      "noVariables": "No variables are available for this template.",
+      "channelNames": {
+        "SMS": "SMS",
+        "Email": "Email",
+        "System Notification": "System Notification"
+      }
     }
   },
   "supportingDocuments": {
@@ -824,7 +864,9 @@
     "closesOn": "Closes {date}",
     "slaDueToday": "Due today",
     "slaDueSoon": "{days, plural, one {# day left} other {# days left}}",
-    "slaOverdue": "{days, plural, one {Breached # day ago} other {Breached # days ago}}"
+    "slaOverdue": "{days, plural, one {Breached # day ago} other {Breached # days ago}}",
+    "sensitiveChip": "Sensitive",
+    "urgentChip": "Urgent"
   },
   "validation": {
     "required": "required",
@@ -838,5 +880,40 @@
     "reference": "Reference: {id}",
     "retry": "Try again",
     "home": "Go to dashboard"
+  },
+  "userManagement": {
+    "add": {
+      "findUser": "Find user",
+      "searchPlaceholder": "Search registered users by name or email",
+      "searching": "Searching…",
+      "searchFailed": "The search could not be completed. Please try again.",
+      "noUsers": "No matching registered user. They need an account that holds this role before they can be added.",
+      "changeUser": "Choose a different user",
+      "userRequired": "Select a user.",
+      "designation": "Designation",
+      "designationPlaceholder": "Select designation",
+      "areaRegion": "Region",
+      "areaZone": "Zone",
+      "areaWoreda": "Woreda",
+      "areaKebele": "Kebele",
+      "chooseArea": "Select {level}",
+      "loadingAreas": "Loading…",
+      "areasFailed": "Could not load. Try again.",
+      "locationRequired": "Choose a location.",
+      "reportsTo": "Reports To ({supervisor})",
+      "reportsToPlaceholder": "Optional — officers in this area",
+      "reportsToWaiting": "Choose the location first",
+      "addTitle": "Add {tab}",
+      "cancel": "Cancel",
+      "add": "Add",
+      "adding": "Adding…",
+      "createFailed": "Failed to create officer. Please try again.",
+      "serviceCategories": "Service Categories",
+      "categoriesLoading": "Loading categories…",
+      "categoriesNone": "No service categories available. Create a category first.",
+      "categoriesRequired": "Select at least one service category.",
+      "areaListCut": "Showing the first matches. Type to narrow the list.",
+      "noDesignations": "No designations are defined for this level yet"
+    }
   }
 }

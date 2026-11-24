@@ -28,6 +28,8 @@ export interface GrievanceTypeRecord {
   service_category: string;
   is_active: boolean;
   has_grievances: boolean;
+  /** Sensitive cases never reach a Kebele-level officer and give the submitter a PIN. Set by an administrator only. */
+  is_sensitive?: boolean;
 }
 
 export interface Pagination {
@@ -94,12 +96,16 @@ export interface CreateGrievanceTypePayload {
   service_category: string;
   type_name: string;
   is_active?: boolean;
+  /** Administrator only: the service refuses it from anyone else. */
+  is_sensitive?: boolean;
 }
 
 /** A type can't move to another category, so `service_category` isn't accepted. */
 export type UpdateGrievanceTypePayload = Partial<{
   type_name: string;
   is_active: boolean;
+  /** Administrator only. */
+  is_sensitive: boolean;
 }>;
 
 /** Ticket codes: 3 characters from 0-9 A-Z without I, L, O, U (service-side rule). */

@@ -509,7 +509,40 @@
       "categoryRenamePending": "Gara \"{name}\"tti jijjiiramaa jira…",
       "department": "Kutaa",
       "departmentHint": "Filannoo. Deeskii ramaddii kanaa kutaa jiru keessatti bana; qondaaltonni booda ni dabalamu.",
-      "departmentNone": "Ammaaf kutaa hin qabu"
+      "departmentNone": "Ammaaf kutaa hin qabu",
+      "sensitiveBadge": "Dhoksaa",
+      "allYear": "Waggaa guutuu",
+      "ruleDays": "guyyaa {days}",
+      "urgentBadge": "Ariifachiisaa",
+      "ruleAllYear": "Waggaa guutuu hojiirra oola (daangaan yeroo hin jiru)",
+      "windowStart": "Yeroon eegala",
+      "windowEnd": "Yeroon xumura",
+      "windowStartMonth": "Ji'a jalqabaa",
+      "windowStartDay": "Guyyaa jalqabaa",
+      "windowEndMonth": "Ji'a xumuraa",
+      "windowEndDay": "Guyyaa xumuraa",
+      "windowInvalid": "Eegalaa fi xumura yeroo tiif guyyaa 1 hanga 31 galchi.",
+      "ruleSlaDays": "Guyyaa SLA",
+      "typeNameLabel": "Maqaa gosa komii",
+      "editTypeLabel": "{name} gulaali",
+      "saveType": "Olkaa'i",
+      "sensitiveLabel": "Dhoksaa",
+      "sensitiveHint": "Ogeessa sadarkaa Kebeleetti hin ergamu, dhiyeessaan dhimma sana ilaaluuf PIN argata.",
+      "urgentHandling": "Of eeggannoo ariifachiisaa",
+      "urgentHandlingHint": "Dhimmoonni gosa kanaa guyyaa SLA mataa isaaniitiin akka ariifachiisaatti ilaalamanii Ariifachiisaa jedhamu, waggaa guutuu ykn yeroo tokko qofa.",
+      "seasonRulesHeading": "Seera yeroo",
+      "seasonRulesHint": "Yeroo waggaa waggaan deebi'u keessatti guyyaa SLA ramaddii kanaa jijjiiri ykn dhimmoota isaa akka ariifachiisaatti ilaali. Gosti komii of eeggannoo ariifachiisaa mataa isaa qabu yeroo lamaan hojiirra ooluu danda'uu mo'ata.",
+      "noSeasonRules": "Seerri yeroo hin jiru. Dhimmoonni yeroo hundaa guyyaa SLA gubbaa argatu.",
+      "newRule": "Seera haaraa",
+      "editRuleLabel": "Seera {name} gulaali",
+      "deleteRule": "Haqi",
+      "deleteRuleLabel": "Seera {name} haqi",
+      "deleteRuleConfirm": "Seera kana haquu?",
+      "ruleNameLabel": "Maqaa seeraa",
+      "ruleNamePlaceholder": "fkn Yeroo galtee Meher",
+      "unnamedRule": "Seera yeroo",
+      "urgentLabel": "Dhimmoota akka ariifachiisaatti ilaali",
+      "saveRule": "Seera olkaa'i"
     },
     "slaPolicy": {
       "loading": "Imaammanni fe’amaa jira…",
@@ -533,7 +566,7 @@
       "saveButton": "Imaammata Waliigalaa Olkaa'i"
     },
     "notifications": {
-      "banner": "FSD Dabalee C — Maatriksii fi Seera Beeksisaa. Jijjiiramtoota heyyamaman: '{ticket_number}', '{service_category}', '{grievance_type}', '{assigned_dept}', '{status}', fi kan biroo.",
+      "banner": "FSD Dabalee C — Maatriksii fi Seera Beeksisaa. Jijjiiramtoonni unka tokko fayyadamuu danda'u yeroo gulaaltan tarreeffamu.",
       "total": "Ida'ama",
       "active": "Hojiirra",
       "disabled": "Dhaabate",
@@ -574,7 +607,14 @@
       "saveTemplate": "Unkaa Olkaa'i",
       "saving": "Olkaa'amaa jira…",
       "failedUpdateStatus": "Haala haaromsuun hin danda'amne",
-      "failedSaveTemplate": "Unkaa olkaa'uun hin danda'amne"
+      "failedSaveTemplate": "Unkaa olkaa'uun hin danda'amne",
+      "placeholderExample": "fkn {example}",
+      "noVariables": "Unka kanaaf jijjiiramtoonni hin jiran.",
+      "channelNames": {
+        "SMS": "SMS",
+        "Email": "Imeelii",
+        "System Notification": "Beeksisa Sirnaa"
+      }
     }
   },
   "supportingDocuments": {
@@ -824,7 +864,9 @@
     "closesOn": "{date} cufama",
     "slaDueToday": "Har'a dhumata",
     "slaDueSoon": "{days, plural, one {Guyyaa # hafe} other {Guyyoota # hafan}}",
-    "slaOverdue": "{days, plural, one {Guyyaa # dura darbe} other {Guyyoota # dura darbe}}"
+    "slaOverdue": "{days, plural, one {Guyyaa # dura darbe} other {Guyyoota # dura darbe}}",
+    "sensitiveChip": "Dhoksaa",
+    "urgentChip": "Ariifachiisaa"
   },
   "validation": {
     "required": "barbaachisaa",
@@ -838,5 +880,40 @@
     "reference": "Wabii: {id}",
     "retry": "Irra deebi'i yaali",
     "home": "Gara dashboordii deemi"
+  },
+  "userManagement": {
+    "add": {
+      "findUser": "Fayyadamaa barbaadi",
+      "searchPlaceholder": "Fayyadamtoota galmaa'an maqaa ykn imeelii isaaniitiin barbaadi",
+      "searching": "Barbaadaa jira…",
+      "searchFailed": "Barbaachi xumuramuu hin dandeenye. Mee irra deebi'ii yaali.",
+      "noUsers": "Fayyadamaan galmaa'e wal-fakkaatu hin jiru. Osoo hin dabalamin herrega gahee kana qabu qabaachuu qabu.",
+      "changeUser": "Fayyadamaa biraa filadhu",
+      "userRequired": "Fayyadamaa filadhu.",
+      "designation": "Ramaddii hojii",
+      "designationPlaceholder": "Ramaddii hojii filadhu",
+      "areaRegion": "Naannoo",
+      "areaZone": "Godina",
+      "areaWoreda": "Aanaa",
+      "areaKebele": "Ganda",
+      "chooseArea": "{level} filadhu",
+      "loadingAreas": "Fe'aa jira…",
+      "areasFailed": "Fe'uu hin dandeenye. Irra deebi'ii yaali.",
+      "locationRequired": "Bakka filadhu.",
+      "reportsTo": "Kan gabaasu ({supervisor})",
+      "reportsToPlaceholder": "Filannoo — qondaaltota naannoo kana keessa jiran",
+      "reportsToWaiting": "Duraan bakka filadhu",
+      "addTitle": "{tab} dabali",
+      "cancel": "Haqi",
+      "add": "Dabali",
+      "adding": "Dabalaa jira…",
+      "createFailed": "Qondaalticha uumuu hin dandeenye. Mee irra deebi'ii yaali.",
+      "serviceCategories": "Ramaddii Tajaajilaa",
+      "categoriesLoading": "Ramaddiiwwan fe'aa jiru…",
+      "categoriesNone": "Ramaddiin tajaajilaa hin jiru. Duraan ramaddii uumi.",
+      "categoriesRequired": "Xiqqaatu ramaddii tajaajilaa tokko filadhu.",
+      "areaListCut": "Bu'aawwan jalqabaa qofa agarsiisaa jira. Gabaabsuuf barreessi.",
+      "noDesignations": "Ramaddiin hojii sadarkaa kanaaf ammaaf hin ibsamne"
+    }
   }
 }

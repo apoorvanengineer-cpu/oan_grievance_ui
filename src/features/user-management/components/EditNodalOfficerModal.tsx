@@ -5,34 +5,23 @@ import { createPortal } from 'react-dom';
 import { Check, Copy, KeyRound, RefreshCw, Save, X } from 'lucide-react';
 import { ApiError } from '@/lib/api';
 import { errorIdFor, FieldError, INVALID_INPUT_STYLES } from '@/components/ui/FieldError';
-import { PhoneField } from '@/components/ui/PhoneField';
 import { useCopyFeedback } from '@/components/ui/useCopyFeedback';
 import { RequiredMark } from '@/components/ui/RequiredMark';
 import { useModalA11y } from '@/components/ui/useModalA11y';
-import { useAreas } from '@/features/metadata';
-import { formatToE164, splitPhoneNumber } from '@/lib/validation/phone';
+import type { AreaLevel } from '@/features/metadata';
+import { useTranslations } from 'next-intl';
 import { generateRandomPassword } from '@/lib/validation/password';
-import { validateFullName, validateOptionalLocalPhone, validateTemporaryPassword } from '@/lib/validation/fieldRules';
-import { focusFirstError, useFieldErrors } from '@/lib/validation/useFieldErrors';
+import { validateTemporaryPassword } from '@/lib/validation/fieldRules';
 import { AnimatedSelect } from './AnimatedSelect';
+import { AreaSelect, type AreaChoice } from './AreaSelect';
 import { resetTemporaryPassword, updateOfficer } from '../api/officerApi';
 import { OFFICER_STATUS_OPTIONS, REVIEWER_STATUS_OPTIONS, type Officer } from '../data/officers';
+import { useDesignations } from '../hooks/useDesignations';
 import { useL2OfficerOptions } from '../hooks/useL2OfficerOptions';
 import { useServiceCategoryOptions } from '../hooks/useServiceCategoryOptions';
 import type { OfficerBackendStatus, OfficerLevel, OfficerRole } from '../types';
 
-type FormField = 'fullName' | 'phoneNumber' | 'serviceCategories';
-
-const FIELD_IDS: Record<FormField, string> = {
-  fullName: 'edit-officer-full-name',
-  phoneNumber: 'edit-officer-phone',
-  serviceCategories: 'edit-officer-categories',
-};
-
-const FIELD_ORDER: Array<{ key: FormField; id: string }> = (Object.keys(FIELD_IDS) as FormField[]).map((key) => ({
-  key,
-  id: FIELD_IDS[key],
-}));
+const CATEGORIES_ID = 'edit-officer-categories';
 
 interface EditNodalOfficerModalProps {
   isOpen: boolean;
@@ -41,6 +30,11 @@ interface EditNodalOfficerModalProps {
   role: OfficerRole;
   /** Required when `role` is `'Officer'`; ignored for a Reviewer. */
   level?: OfficerLevel;
+  /** On the first rung only: the rung whose officers this one can report to. Shows the "Reports To" field. */
+  supervisorLevel?: OfficerLevel;
+  supervisorLabel?: string;
+  /** The deepest area this rung is placed at (Kebele for the first rung); none for a Reviewer. */
+  areaLevel?: AreaLevel;
   tabLabel?: string;
   onSaved: () => void;
 }
@@ -55,32 +49,27 @@ interface EditNodalOfficerModalProps {
  * Caller remounts this on `officer` change (`key={officer?.id ?? 'closed'}`), so the form
  * only needs to seed from `officer` once, at mount.
  */
-export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, tabLabel, onSaved }: EditNodalOfficerModalProps) {
+export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, supervisorLevel, supervisorLabel, areaLevel, tabLabel, onSaved }: EditNodalOfficerModalProps) {
+  const t = useTranslations('userManagement.add');
   const isReviewer = role === 'Reviewer';
-  const { areas: regionAreas } = useAreas({ level: 'Region' });
-  const { options: supervisorOptions } = useL2OfficerOptions(isOpen && level === 'L1');
-
-  const initialPhone = officer && officer.phone !== '-' ? splitPhoneNumber(officer.phone) : { phoneCode: '+251', phoneNumber: '' };
-
-  const [fullName, setFullName] = useState(officer?.name ?? '');
-  const [countryCode, setCountryCode] = useState(initialPhone.phoneCode);
-  const [phoneNumber, setPhoneNumber] = useState(initialPhone.phoneNumber);
-  const [serviceCategories, setServiceCategories] = useState<string[]>(officer?.tags ?? []);
-  // A category admin may take any category; an officer or reviewer only one that has a desk.
-  const { options: categoryList, isLoading: isCategoriesLoading } = useServiceCategoryOptions(
-    !isReviewer && level === 'L3' ? undefined : true
+  // Where the officer sits now, until a different area is picked; the supervisors then narrow to that area's parent.
+  const [location, setLocation] = useState<AreaChoice | null>(null);
+  const { options: supervisorOptions } = useL2OfficerOptions(
+    isOpen && !!supervisorLevel,
+    supervisorLevel,
+    location?.parentPath ?? undefined
   );
-  // Seeded directly from the officer's own area id (not by re-matching `officer.region`'s
-  // display label against the loaded area list) — that match used to fail silently whenever
-  // the backend had no region_name to show, leaving `region` blank and wiping the officer's
-  // real region on save. Safe to read synchronously: the caller remounts this component on
-  // `officer` change (see this file's own doc comment), so there's no stale-officer risk.
-  const [region, setRegion] = useState(officer?.regionId ?? '');
+  const { designations } = useDesignations(isOpen && !isReviewer, level);
+
+  const [designation, setDesignation] = useState(officer?.designation ?? '');
+  const [serviceCategories, setServiceCategories] = useState<string[]>(officer?.tags ?? []);
+  // Every category there is, whether or not it has a desk yet.
+  const { options: categoryList, isLoading: isCategoriesLoading } = useServiceCategoryOptions(undefined);
+  const [categoriesError, setCategoriesError] = useState<string | null>(null);
   const [status, setStatus] = useState<string>(officer?.status ?? 'Active');
   const [reportsTo, setReportsTo] = useState(officer?.reportsTo ?? '');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const { errors: fieldErrors, setError, setAll } = useFieldErrors<FormField>();
 
   const [isIssuingPassword, setIsIssuingPassword] = useState(false);
   const [newTempPassword, setNewTempPassword] = useState('');
@@ -95,20 +84,9 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
 
   if (!isOpen || !officer) return null;
 
-  const validateField = (field: FormField): string | null => {
-    switch (field) {
-      case 'fullName':
-        return validateFullName(fullName);
-      case 'phoneNumber':
-        return validateOptionalLocalPhone(phoneNumber, countryCode);
-      case 'serviceCategories':
-        return serviceCategories.length > 0 ? null : 'Select at least one service category.';
-    }
-  };
-
   const toggleCategory = (value: string) => {
     setServiceCategories((prev) => (prev.includes(value) ? prev.filter((c) => c !== value) : [...prev, value]));
-    setError('serviceCategories', null);
+    setCategoriesError(null);
   };
 
   const openIssuePassword = () => {
@@ -139,12 +117,9 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
   };
 
   const handleSave = async () => {
-    const errors = Object.fromEntries(
-      FIELD_ORDER.map(({ key }) => [key, validateField(key)]).filter(([, message]) => message)
-    );
-    if (Object.keys(errors).length > 0) {
-      setAll(errors);
-      focusFirstError(FIELD_ORDER, errors);
+    if (serviceCategories.length === 0) {
+      setCategoriesError(t('categoriesRequired'));
+      document.getElementById(CATEGORIES_ID)?.focus();
       return;
     }
 
@@ -152,12 +127,12 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
     setFormError(null);
     try {
       await updateOfficer(officer.id, {
-        full_name: fullName,
-        phone: phoneNumber ? formatToE164(phoneNumber, countryCode) : null,
-        region: region || null,
+        // The account's name, email and phone belong to the account, so they are not sent from here.
+        ...(designation && designation !== (officer.designation ?? '') ? { designation } : {}),
+        ...(location?.area ? { region: location.area.id } : {}),
         status: status as OfficerBackendStatus,
         service_categories: serviceCategories,
-        ...(level === 'L1' && reportsTo ? { reports_to: reportsTo } : {}),
+        ...(supervisorLevel && reportsTo ? { reports_to: reportsTo } : {}),
       });
       onSaved();
       onClose();
@@ -166,21 +141,6 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const fieldError = (field: FormField) => {
-    const message = fieldErrors[field];
-    return message ? <FieldError id={errorIdFor(FIELD_IDS[field])}>{message}</FieldError> : null;
-  };
-  const a11y = (field: FormField) => {
-    const id = FIELD_IDS[field];
-    const message = fieldErrors[field];
-    return {
-      id,
-      'aria-invalid': message ? (true as const) : undefined,
-      'aria-describedby': message ? errorIdFor(id) : undefined,
-      onBlur: () => setError(field, validateField(field)),
-    };
   };
 
   return createPortal(
@@ -207,58 +167,42 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-              <div className="flex flex-col gap-2">
-                <label htmlFor={FIELD_IDS.fullName} className="text-sm font-bold text-gray-900">
-                  Full Name <RequiredMark />
-                </label>
-                <input
-                  {...a11y('fullName')}
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Enter Full Name"
-                  className={`border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#16A34A] focus:ring-1 focus:ring-[#16A34A] text-gray-700 placeholder:text-gray-400 transition-colors ${INVALID_INPUT_STYLES}`}
-                />
-                {fieldError('fullName')}
+              <div className="flex flex-col gap-1 md:col-span-2 border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5">
+                <p className="text-sm font-semibold text-gray-900">{officer.name}</p>
+                <p className="text-xs text-gray-500">
+                  {officer.email}
+                  {officer.phone && officer.phone !== '-' ? ` · ${officer.phone}` : ''}
+                </p>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-gray-900">Email ID</label>
-                <input
-                  type="email"
-                  value={officer.email}
-                  disabled
-                  className="border border-gray-200 rounded-lg px-4 py-2.5 text-sm bg-gray-50 text-gray-400 cursor-not-allowed"
-                />
-              </div>
+              {!isReviewer && (
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="edit-officer-designation" className="text-sm font-bold text-gray-900">
+                    {t('designation')}
+                  </label>
+                  <AnimatedSelect
+                    id="edit-officer-designation"
+                    options={designation && !designations.includes(designation) ? [designation, ...designations] : designations}
+                    value={designation}
+                    onChange={setDesignation}
+                    placeholder={designations.length > 0 ? t('designationPlaceholder') : t('noDesignations')}
+                  />
+                </div>
+              )}
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor={FIELD_IDS.phoneNumber} className="text-sm font-bold text-gray-900">
-                  Phone
-                </label>
-                <PhoneField
-                  id={FIELD_IDS.phoneNumber}
-                  countryCode={countryCode}
-                  setCountryCode={setCountryCode}
-                  phoneNumber={phoneNumber}
-                  setPhoneNumber={setPhoneNumber}
-                  placeholder="Enter Phone Number"
-                  invalid={!!fieldErrors.phoneNumber}
-                  describedBy={fieldErrors.phoneNumber ? errorIdFor(FIELD_IDS.phoneNumber) : undefined}
-                  onBlur={() => setError('phoneNumber', validateField('phoneNumber'))}
-                />
-                {fieldError('phoneNumber')}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-gray-900">Region</label>
-                <AnimatedSelect
-                  options={regionAreas.map((area) => ({ value: area.area_id, label: area.area_name }))}
-                  value={region}
-                  onChange={setRegion}
-                  placeholder="Select Region"
-                />
-              </div>
+              {!isReviewer && areaLevel && (
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="edit-officer-location" className="text-sm font-bold text-gray-900">
+                    {t(`area${areaLevel}`)}
+                  </label>
+                  <AreaSelect
+                    id="edit-officer-location"
+                    level={areaLevel}
+                    initial={officer.regionId ? { id: officer.regionId, name: officer.region, pathCode: '' } : null}
+                    onChange={setLocation}
+                  />
+                </div>
+              )}
 
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-bold text-gray-900">
@@ -272,9 +216,9 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
                 />
               </div>
 
-              {level === 'L1' && (
+              {supervisorLevel && (
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-gray-900">Reports To (L2 officer)</label>
+                  <label className="text-sm font-bold text-gray-900">Reports To ({supervisorLabel ?? 'supervisor'})</label>
                   <AnimatedSelect
                     options={supervisorOptions}
                     value={reportsTo}
@@ -286,14 +230,15 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
             </div>
 
             <div className="flex flex-col gap-2">
-              <label id={`${FIELD_IDS.serviceCategories}-label`} className="text-sm font-bold text-gray-900">
-                Service Categories <RequiredMark />
+              <label id={`${CATEGORIES_ID}-label`} className="text-sm font-bold text-gray-900">
+                {t('serviceCategories')} <RequiredMark />
               </label>
               <div
-                id={FIELD_IDS.serviceCategories}
+                id={CATEGORIES_ID}
                 role="group"
-                aria-labelledby={`${FIELD_IDS.serviceCategories}-label`}
-                aria-describedby={fieldErrors.serviceCategories ? errorIdFor(FIELD_IDS.serviceCategories) : undefined}
+                tabIndex={-1}
+                aria-labelledby={`${CATEGORIES_ID}-label`}
+                aria-describedby={categoriesError ? errorIdFor(CATEGORIES_ID) : undefined}
                 className="flex flex-wrap gap-2"
               >
                 {isCategoriesLoading ? (
@@ -319,7 +264,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, t
                   ))
                 )}
               </div>
-              {fieldError('serviceCategories')}
+              {categoriesError && <FieldError id={errorIdFor(CATEGORIES_ID)}>{categoriesError}</FieldError>}
               {formError?.toLowerCase().includes('category assignment') && (
                 <p className="text-xs text-red-600">{formError}</p>
               )}

@@ -1,5 +1,5 @@
 import { KeyRound, Mail, Phone, MapPin, Pencil } from 'lucide-react';
-import { DEFAULT_TAG_STYLE, STATUS_STYLES, TAG_STYLES, type Officer } from '../data/officers';
+import { STATUS_STYLES, tagStyleFor, type Officer } from '../data/officers';
 
 interface OfficerCardProps {
   officer: Officer;
@@ -67,7 +67,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true }: OfficerCardProp
       {officer.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {officer.tags.map((tag) => {
-            const style = TAG_STYLES[tag] ?? DEFAULT_TAG_STYLE;
+            const style = tagStyleFor(tag);
             return (
               <span key={tag} className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${style.bg} ${style.text} ${style.border}`}>
                 {tag}

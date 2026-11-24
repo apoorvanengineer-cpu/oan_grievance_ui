@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
 import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
+import { isAdmin } from '@/features/auth/rbac';
+import { selectUser } from '@/features/auth/store/authSlice';
+import { useAppSelector } from '@/store/hooks';
 import { useGrievanceOptions } from '@/features/metadata';
 import {
     createGrievanceType,
@@ -13,14 +16,19 @@ import {
     fetchGrievanceTypes,
     fetchServiceCategories,
     MAX_PAGE_SIZE,
+    updateGrievanceType,
     updateServiceCategory,
 } from './api/taxonomyApi';
+import { createSlaRule, deleteSlaRule, fetchSlaRules, updateSlaRule } from './api/slaRulesApi';
 import { fetchSlaConfigurations, updateSlaConfiguration } from './api/slaSettingsApi';
 import { AddCategoryModal } from './components/AddCategoryModal';
 import { GlobalSlaPolicyCard } from './components/GlobalSlaPolicyCard';
 import { SlaCategoryCard } from './components/SlaCategoryCard';
 import { slaBarPercent, slaBarReferenceDays } from './components/slaBar';
+import type { SlaRuleRecord } from './components/slaRuleTypes';
 import type { GrievanceTypeRecord, ServiceCategoryRecord } from './components/taxonomyTypes';
+import type { SeasonRuleInput } from './components/SeasonalRules';
+import type { TypeFormResult, UrgencyInput } from './components/typeUrgency';
 import type { SlaConfiguration } from './components/slaSettingsTypes';
 import { CATEGORY_COLORS, type SlaCategory } from './components/types';
 
@@ -54,9 +62,12 @@ export default function CategorySlaConfigurationPage() {
     // controls are hidden rather than left to fail with a 403 — the same `canManage` pattern as
     // Response Templates. UX only; the service is the enforcement boundary.
     const canManage = !useIsReviewOfficer();
+    // Marking a type Sensitive is an administrator-only write: the service refuses it from anyone else.
+    const canSetSensitive = isAdmin(useAppSelector(selectUser)?.roles ?? []);
     const [categories, setCategories] = useState<ServiceCategoryRecord[]>([]);
     const [configs, setConfigs] = useState<SlaConfiguration[]>([]);
     const [grievanceTypes, setGrievanceTypes] = useState<GrievanceTypeRecord[]>([]);
+    const [slaRules, setSlaRules] = useState<SlaRuleRecord[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
@@ -76,11 +87,14 @@ export default function CategorySlaConfigurationPage() {
             fetchServiceCategories({ page_size: MAX_PAGE_SIZE }, { signal: controller.signal }),
             fetchSlaConfigurations({ page_size: MAX_PAGE_SIZE }, { signal: controller.signal }),
             fetchGrievanceTypes({ is_active: true, page_size: MAX_PAGE_SIZE }, { signal: controller.signal }),
+            // The rules only add urgency to the types, so failing to load them must not hide the page.
+            fetchSlaRules({}, { signal: controller.signal }).catch(() => ({ rules: [] as SlaRuleRecord[] })),
         ])
-            .then(([categoryData, configData, typeData]) => {
+            .then(([categoryData, configData, typeData, ruleData]) => {
                 setCategories(categoryData?.service_categories ?? []);
                 setConfigs(configData?.sla_configurations ?? []);
                 setGrievanceTypes(typeData?.grievance_types ?? []);
+                setSlaRules(ruleData?.rules ?? []);
                 setError(null);
             })
             .catch((err) => {
@@ -128,9 +142,124 @@ export default function CategorySlaConfigurationPage() {
 
     const defaultCategory = categories.find((c) => c.is_default)?.category_name;
 
-    const handleAddType = async (category: string, typeName: string) => {
-        await createGrievanceType({ service_category: category, type_name: typeName });
-        reload();
+    const rulesByCategory = useMemo(() => {
+        const grouped = new Map<string, SlaRuleRecord[]>();
+        for (const rule of slaRules) {
+            grouped.set(rule.service_category, [...(grouped.get(rule.service_category) ?? []), rule]);
+        }
+        return grouped;
+    }, [slaRules]);
+
+    // A type's urgent handling is one SLA rule scoped to it: the form's SLA days and season. The service
+    // sets the priority (Urgent) itself and refuses one in the request.
+    const urgentRuleFields = (urgency: UrgencyInput) => ({
+        sla_days: urgency.sla_days,
+        is_urgent: true,
+    });
+
+    // A new rule gets a season as its four fields; no season is all year, so none are sent.
+    const seasonFields = (urgency: UrgencyInput) =>
+        urgency.start_month === null
+            ? {}
+            : {
+                  start_month: urgency.start_month,
+                  start_day: urgency.start_day ?? undefined,
+                  end_month: urgency.end_month ?? undefined,
+                  end_day: urgency.end_day ?? undefined,
+              };
+
+    // A seasonal rule is category-wide: no grievance type. Its label and urgency are the admin's own choice.
+    const handleSaveSeasonRule = async (category: string, rule: SlaRuleRecord | undefined, input: SeasonRuleInput) => {
+        try {
+            if (rule) {
+                await updateSlaRule(rule.name, {
+                    rule_label: input.label,
+                    sla_days: input.sla_days,
+                    is_urgent: input.isUrgent,
+                    start_month: input.start_month,
+                    start_day: input.start_day,
+                    end_month: input.end_month,
+                    end_day: input.end_day,
+                });
+            } else {
+                await createSlaRule({
+                    service_category: category,
+                    ...(input.label ? { rule_label: input.label } : {}),
+                    sla_days: input.sla_days,
+                    is_urgent: input.isUrgent,
+                    ...seasonFields(input),
+                });
+            }
+        } finally {
+            reload();
+        }
+    };
+
+    const handleDeleteSeasonRule = async (rule: SlaRuleRecord) => {
+        try {
+            await deleteSlaRule(rule.name);
+        } finally {
+            reload();
+        }
+    };
+
+    const handleAddType = async (category: string, result: TypeFormResult) => {
+        const created = await createGrievanceType({
+            service_category: category,
+            type_name: result.typeName,
+            ...(result.isSensitive ? { is_sensitive: true } : {}),
+        });
+        try {
+            if (result.urgency) {
+                await createSlaRule({
+                    service_category: category,
+                    grievance_type: created.grievance_type.grievance_type_id,
+                    ...urgentRuleFields(result.urgency),
+                    ...seasonFields(result.urgency),
+                });
+            }
+        } finally {
+            // The type exists either way, so show it; a rule that failed leaves its error on the form.
+            reload();
+        }
+    };
+
+    const handleUpdateType = async (
+        category: string,
+        grievanceTypeId: string,
+        result: TypeFormResult,
+        rule: SlaRuleRecord | undefined
+    ) => {
+        const current = grievanceTypes.find((type) => type.grievance_type_id === grievanceTypeId);
+        const typeChanges: { type_name?: string; is_sensitive?: boolean } = {};
+        if (result.typeName !== current?.type_name) typeChanges.type_name = result.typeName;
+        // Only an administrator may send the flag, so it goes only when it changed.
+        if (result.isSensitive !== !!current?.is_sensitive) typeChanges.is_sensitive = result.isSensitive;
+        try {
+            if (Object.keys(typeChanges).length > 0) await updateGrievanceType(grievanceTypeId, typeChanges);
+            const { urgency } = result;
+            if (urgency && rule) {
+                // A null window field clears it, which is how a season becomes all year.
+                await updateSlaRule(rule.name, {
+                    ...urgentRuleFields(urgency),
+                    start_month: urgency.start_month,
+                    start_day: urgency.start_day,
+                    end_month: urgency.end_month,
+                    end_day: urgency.end_day,
+                });
+            } else if (urgency) {
+                await createSlaRule({
+                    service_category: category,
+                    grievance_type: grievanceTypeId,
+                    ...urgentRuleFields(urgency),
+                    ...seasonFields(urgency),
+                });
+            } else if (rule) {
+                await deleteSlaRule(rule.name);
+            }
+        } finally {
+            reload();
+        }
     };
 
     const handleDeactivateType = async (grievanceTypeId: string) => {
@@ -214,7 +343,16 @@ export default function CategorySlaConfigurationPage() {
                                 onSaveSla={canManage ? handleSaveSla : undefined}
                                 grievanceTypes={typesByCategory.get(card.category) ?? []}
                                 isDefaultCategory={card.category === defaultCategory}
-                                onAddType={canManage ? (name) => handleAddType(card.category, name) : undefined}
+                                slaRules={rulesByCategory.get(card.category) ?? []}
+                                canSetSensitive={canSetSensitive}
+                                onSaveSeasonRule={canManage ? (rule, input) => handleSaveSeasonRule(card.category, rule, input) : undefined}
+                                onDeleteSeasonRule={canManage ? handleDeleteSeasonRule : undefined}
+                                onAddType={canManage ? (result) => handleAddType(card.category, result) : undefined}
+                                onUpdateType={
+                                    canManage
+                                        ? (id, result, rule) => handleUpdateType(card.category, id, result, rule)
+                                        : undefined
+                                }
                                 onDeactivateType={canManage ? handleDeactivateType : undefined}
                                 onDeactivateCategory={canManage ? () => handleDeactivateCategory(card.category) : undefined}
                                 onRenameCategory={canManage ? (name) => handleRenameCategory(card.category, name) : undefined}

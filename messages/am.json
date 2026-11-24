@@ -509,7 +509,40 @@
       "categoryRenamePending": "ወደ \"{name}\" እየተቀየረ ነው…",
       "department": "ክፍል",
       "departmentHint": "አማራጭ። የዚህን ምድብ ዴስክ ባለ ክፍል ውስጥ ይከፍታል፤ ኃላፊዎች በኋላ ይጨመራሉ።",
-      "departmentNone": "ገና ክፍል የለም"
+      "departmentNone": "ገና ክፍል የለም",
+      "sensitiveBadge": "ሚስጥራዊ",
+      "allYear": "ዓመቱን ሙሉ",
+      "ruleDays": "{days} ቀናት",
+      "urgentBadge": "አስቸኳይ",
+      "ruleAllYear": "ዓመቱን ሙሉ ይሠራል (የወቅት ገደብ የለም)",
+      "windowStart": "ወቅቱ የሚጀምረው",
+      "windowEnd": "ወቅቱ የሚያበቃው",
+      "windowStartMonth": "የመጀመሪያ ወር",
+      "windowStartDay": "የመጀመሪያ ቀን",
+      "windowEndMonth": "የመጨረሻ ወር",
+      "windowEndDay": "የመጨረሻ ቀን",
+      "windowInvalid": "ለወቅቱ መጀመሪያና መጨረሻ ከ1 እስከ 31 ያለ ቀን ያስገቡ።",
+      "ruleSlaDays": "የSLA ቀናት",
+      "typeNameLabel": "የቅሬታ ዓይነት ስም",
+      "editTypeLabel": "{name}ን አርም",
+      "saveType": "አስቀምጥ",
+      "sensitiveLabel": "ሚስጥራዊ",
+      "sensitiveHint": "ወደ ቀበሌ ደረጃ ባለሙያ አይላክም፣ አመልካቹ ጉዳዩን ለመከታተል ፒን ይቀበላል።",
+      "urgentHandling": "አስቸኳይ አያያዝ",
+      "urgentHandlingHint": "የዚህ ዓይነት ጉዳዮች በራሳቸው የSLA ቀናት እንደ አስቸኳይ ተይዘው አስቸኳይ ይሰየማሉ፣ ዓመቱን ሙሉ ወይም በወቅት ብቻ።",
+      "seasonRulesHeading": "ወቅታዊ ደንቦች",
+      "seasonRulesHint": "በየዓመቱ በሚደገም ወቅት የዚህን ምድብ የSLA ቀናት ይቀይሩ ወይም ጉዳዮቹን እንደ አስቸኳይ ይያዙ። የቅሬታ ዓይነት የራሱ አስቸኳይ አያያዝ ሁለቱም ሲሠሩ ያሸንፋል።",
+      "noSeasonRules": "ወቅታዊ ደንብ የለም። ጉዳዮች ሁልጊዜ ከላይ ያሉትን የSLA ቀናት ያገኛሉ።",
+      "newRule": "አዲስ ደንብ",
+      "editRuleLabel": "ደንብ {name} አርም",
+      "deleteRule": "ሰርዝ",
+      "deleteRuleLabel": "ደንብ {name} ሰርዝ",
+      "deleteRuleConfirm": "ይህ ደንብ ይሰረዝ?",
+      "ruleNameLabel": "የደንብ ስም",
+      "ruleNamePlaceholder": "ለምሳሌ የመኸር ግብዓት ወቅት",
+      "unnamedRule": "ወቅታዊ ደንብ",
+      "urgentLabel": "ጉዳዮችን እንደ አስቸኳይ ያዝ",
+      "saveRule": "ደንብ አስቀምጥ"
     },
     "slaPolicy": {
       "loading": "ፖሊሲ በመጫን ላይ…",
@@ -533,7 +566,7 @@
       "saveButton": "አጠቃላይ ፖሊሲን አስቀምጥ"
     },
     "notifications": {
-      "banner": "ኤፍኤስዲ አባሪ ሐ — የማሳወቂያ ማትሪክስ እና ደንቦች። የተፈቀዱ ተለዋዋጮች: '{ticket_number}', '{service_category}', '{grievance_type}', '{assigned_dept}', '{status}', እና ሌሎችም።",
+      "banner": "ኤፍኤስዲ አባሪ ሐ — የማሳወቂያ ማትሪክስ እና ደንቦች። አብነት ሲያርሙ ሊጠቀሙባቸው የሚችሉ ተለዋዋጮች ይዘረዘራሉ።",
       "total": "ጠቅላላ",
       "active": "ንቁ",
       "disabled": "ቦዝኗል",
@@ -574,7 +607,14 @@
       "saveTemplate": "አብነት አስቀምጥ",
       "saving": "በማስቀመጥ ላይ…",
       "failedUpdateStatus": "ሁኔታን ማዘመን አልተቻለም",
-      "failedSaveTemplate": "አብነት ማስቀመጥ አልተቻለም"
+      "failedSaveTemplate": "አብነት ማስቀመጥ አልተቻለም",
+      "placeholderExample": "ለምሳሌ {example}",
+      "noVariables": "ለዚህ አብነት ምንም ተለዋዋጭ የለም።",
+      "channelNames": {
+        "SMS": "SMS",
+        "Email": "ኢሜይል",
+        "System Notification": "የሥርዓት ማሳወቂያ"
+      }
     }
   },
   "supportingDocuments": {
@@ -824,7 +864,9 @@
     "closesOn": "{date} ይዘጋል",
     "slaDueToday": "ዛሬ ይጠናቀቃል",
     "slaDueSoon": "{days, plural, one {# ቀን ይቀራል} other {# ቀናት ይቀራሉ}}",
-    "slaOverdue": "{days, plural, one {ከ# ቀን በፊት ተላልፏል} other {ከ# ቀናት በፊት ተላልፏል}}"
+    "slaOverdue": "{days, plural, one {ከ# ቀን በፊት ተላልፏል} other {ከ# ቀናት በፊት ተላልፏል}}",
+    "sensitiveChip": "ሚስጥራዊ",
+    "urgentChip": "አስቸኳይ"
   },
   "validation": {
     "required": "የግድ ያስፈልጋል",
@@ -838,5 +880,40 @@
     "reference": "ማጣቀሻ፦ {id}",
     "retry": "እንደገና ይሞክሩ",
     "home": "ወደ ዳሽቦርድ ሂድ"
+  },
+  "userManagement": {
+    "add": {
+      "findUser": "ተጠቃሚ ፈልግ",
+      "searchPlaceholder": "የተመዘገቡ ተጠቃሚዎችን በስም ወይም በኢሜይል ይፈልጉ",
+      "searching": "በመፈለግ ላይ…",
+      "searchFailed": "ፍለጋው አልተጠናቀቀም። እባክዎ እንደገና ይሞክሩ።",
+      "noUsers": "ተመሳሳይ የተመዘገበ ተጠቃሚ የለም። ከመጨመራቸው በፊት ይህን ሚና የያዘ መለያ ሊኖራቸው ይገባል።",
+      "changeUser": "ሌላ ተጠቃሚ ይምረጡ",
+      "userRequired": "ተጠቃሚ ይምረጡ።",
+      "designation": "የሥራ ድርሻ",
+      "designationPlaceholder": "የሥራ ድርሻ ይምረጡ",
+      "areaRegion": "ክልል",
+      "areaZone": "ዞን",
+      "areaWoreda": "ወረዳ",
+      "areaKebele": "ቀበሌ",
+      "chooseArea": "{level} ይምረጡ",
+      "loadingAreas": "በመጫን ላይ…",
+      "areasFailed": "መጫን አልተቻለም። እንደገና ይሞክሩ።",
+      "locationRequired": "አካባቢ ይምረጡ።",
+      "reportsTo": "ለማን ሪፖርት ያደርጋል ({supervisor})",
+      "reportsToPlaceholder": "አማራጭ — በዚህ አካባቢ ያሉ ኃላፊዎች",
+      "reportsToWaiting": "መጀመሪያ አካባቢውን ይምረጡ",
+      "addTitle": "{tab} ጨምር",
+      "cancel": "ሰርዝ",
+      "add": "ጨምር",
+      "adding": "በመጨመር ላይ…",
+      "createFailed": "ኃላፊውን መፍጠር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "serviceCategories": "የአገልግሎት ምድቦች",
+      "categoriesLoading": "ምድቦችን በመጫን ላይ…",
+      "categoriesNone": "ምንም የአገልግሎት ምድብ የለም። መጀመሪያ ምድብ ይፍጠሩ።",
+      "categoriesRequired": "ቢያንስ አንድ የአገልግሎት ምድብ ይምረጡ።",
+      "areaListCut": "የመጀመሪያዎቹ ውጤቶች ብቻ ናቸው። ለማጥበብ ይተይቡ።",
+      "noDesignations": "ለዚህ ደረጃ እስካሁን ምንም የሥራ ድርሻ አልተገለጸም"
+    }
   }
 }

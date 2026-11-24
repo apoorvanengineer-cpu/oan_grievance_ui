@@ -24,6 +24,7 @@ const BASE_OFFICER: Officer = {
   avatarColor: 'text-green-700',
   mustChangePassword: false,
   reportsTo: null,
+  designation: null,
 };
 
 describe('OfficerCard', () => {

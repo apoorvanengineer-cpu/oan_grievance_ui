@@ -7,6 +7,9 @@ import { z } from 'zod';
 import { SlaCategory } from './types';
 import { describeSaveError } from './apiErrorMessage';
 import { GrievanceTypesSection } from './GrievanceTypesSection';
+import { SeasonalRules, type SeasonRuleInput } from './SeasonalRules';
+import type { SlaRuleRecord } from './slaRuleTypes';
+import type { TypeFormResult } from './typeUrgency';
 import type { GrievanceTypeRecord } from './taxonomyTypes';
 
 interface SlaCategoryCardProps {
@@ -22,8 +25,16 @@ interface SlaCategoryCardProps {
     /** The default category takes unclassified cases, so the service won't deactivate it. */
     isDefaultCategory?: boolean;
     /** Each absent when the viewer can't change the taxonomy. */
-    onAddType?: (typeName: string) => Promise<void>;
+    onAddType?: (result: TypeFormResult) => Promise<void>;
+    onUpdateType?: (grievanceTypeId: string, result: TypeFormResult, rule: SlaRuleRecord | undefined) => Promise<void>;
     onDeactivateType?: (grievanceTypeId: string) => Promise<void>;
+    /** The category's SLA rules: a type's urgent handling is the urgent rule scoped to it. */
+    slaRules?: SlaRuleRecord[];
+    /** Only an administrator may mark a type Sensitive. */
+    canSetSensitive?: boolean;
+    /** Add (no rule) or change one of the category's seasonal rules. Absent when the viewer can't change SLA rules. */
+    onSaveSeasonRule?: (rule: SlaRuleRecord | undefined, input: SeasonRuleInput) => Promise<void>;
+    onDeleteSeasonRule?: (rule: SlaRuleRecord) => Promise<void>;
     onDeactivateCategory?: () => Promise<void>;
     /** Renames the category. The service queues a rename, so the old name shows until it runs. */
     onRenameCategory?: (newName: string) => Promise<void>;
@@ -38,7 +49,12 @@ export function SlaCategoryCard({
     grievanceTypes = [],
     isDefaultCategory = false,
     onAddType,
+    onUpdateType,
     onDeactivateType,
+    slaRules = [],
+    canSetSensitive = false,
+    onSaveSeasonRule,
+    onDeleteSeasonRule,
     onDeactivateCategory,
     onRenameCategory,
     renamingTo = null,
@@ -294,11 +310,22 @@ export function SlaCategoryCard({
                                         <span className="text-[11px] text-gray-500">{t('breachNotificationHint')}</span>
                                     </div>
                                 </div>
+
+                                <SeasonalRules
+                                    rules={slaRules}
+                                    defaultSlaDays={categoryData.slaDays}
+                                    onSave={onSaveSeasonRule}
+                                    onDelete={onDeleteSeasonRule}
+                                />
                             </div>
 
                             <GrievanceTypesSection
                                 types={grievanceTypes}
+                                rules={slaRules}
+                                defaultSlaDays={categoryData.slaDays}
+                                canSetSensitive={canSetSensitive}
                                 onAddType={onAddType}
+                                onUpdateType={onUpdateType}
                                 onDeactivateType={onDeactivateType}
                             />
 
