@@ -45,6 +45,9 @@ overrides:
   vite@>=8.3.0 <8.3.3: ^8.3.3
   vite@>=8.3.0 <8.3.7: ^8.3.7
   parse5@>=7.0.0 <8.1.1: ^8.1.1
+  # recharts pulls es-toolkit, whose `compat` `template` compiles attacker-controlled options into
+  # executable source (GHSA-mc5p-3gj7-h877, high); 1.53.1 is the patched release.
+  es-toolkit@>=1.26.0 <1.53.1: ^1.53.1
   # cross-spawn <7.1.0 (GHSA-ghv9-86vm-4v8m, critical) and ws <8.23.0 (GHSA-37g9-w4hg-h9qr, high).
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
   ws@>=8.0.0 <8.23.0: ^8.23.0
